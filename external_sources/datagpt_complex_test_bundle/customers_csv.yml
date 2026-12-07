@@ -1,0 +1,20 @@
+providerType: "Arrow"
+fields:
+- name: "customer_id"
+  dataType:
+    type: "utf8"
+- name: "country"
+  dataType:
+    type: "utf8"
+- name: "customer_segment"
+  dataType:
+    type: "utf8"
+- name: "account_status"
+  dataType:
+    type: "utf8"
+- name: "lifetime_orders"
+  dataType:
+    type: "int64"
+- name: "lifetime_value"
+  dataType:
+    type: "float64"

@@ -1,0 +1,94 @@
+name: hc_test_m_t7
+description: ''
+version: 0.0.1
+author: sony@prophecy.io
+language: sql
+buildSystem: ''
+buildSystemDetails: null
+pipelines: {}
+datasets: {}
+templates: {}
+jobs: {}
+gemContainer:
+  languageVersion: ''
+  gemLibsVersion: ''
+  gems: {}
+  dependencies: null
+functions:
+  author: null
+  createdAt: '2026-12-07 14:04:12'
+  udfs: {}
+  udafs: {}
+  expressions: {}
+  airflowFunctions: {}
+  businessRules: {}
+subgraphs: {}
+sqlModels: {}
+sqlSnapshots: {}
+sqlTests: {}
+sqlMacros:
+  .prophecy/metadata/sqlmacros/prophecy_tmp_source:
+    name: prophecy_tmp_source
+    macroType: expression
+    description: null
+    author: sony@prophecy.io
+    files:
+    - macros/prophecy_tmp_source.sql
+    - .prophecy/ide/macros/prophecy_tmp_source.json
+    createdAt: '2026-12-07 14:06:18'
+sqlSeeds: {}
+sqlSources: {}
+sqlUnreferencedSources: {}
+sqlPipeline:
+  name: sqlPipeline
+  description: null
+  author: sony@prophecy.io
+  createdAt: '2026-12-07 14:04:12'
+dependencies: []
+projectDependencies:
+  '595':
+    projectUID: 595
+    projectName: prophecy_basics
+    repositoryPath: gitUri=https://github.com/prophecy-io/prophecy-basics&subPath=
+    version: 1.0.24.dev2
+    isDefault: true
+    author: null
+    createdAt: '2026-12-07 14:04:07'
+flags:
+  shouldAddDefaultDependenciesIfAbsent: true
+pipelineConfigurations: {}
+projectConfigurations: {}
+sqlOrchestratorPipelines:
+  .prophecy/metadata/sqlorchestratorpipeline/newpp:
+    name: newpp
+    schema: null
+    description: null
+    author: sony@prophecy.io
+    files:
+    - python/new1/pipelines/newpp/code/newpp
+    createdAt: '2026-12-07 14:04:15'
+  .prophecy/metadata/sqlorchestratorpipeline/p0o:
+    name: p0o
+    schema: null
+    description: null
+    author: sony@prophecy.io
+    files:
+    - python/new1/pipelines/p0o/code/p0o
+    createdAt: '2026-12-07 14:04:15'
+  .prophecy/metadata/sqlorchestratorpipeline/datagpt_complex_test_bundle:
+    name: datagpt_complex_test_bundle
+    schema: null
+    description: null
+    author: sony@prophecy.io
+    files:
+    - .prophecy/ide/pipelines/datagpt_complex_test_bundle.json
+    - pipelines/datagpt_complex_test_bundle.py
+    - models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__customer_activity.sql
+    - models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__target_attainment.sql
+    - models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__orders_enriched.sql
+    - models/datagpt_complex_test_bundle/schema.yml
+    createdAt: '2026-12-07 14:06:18'
+sqlBusinessApps: {}
+dbtDependencies:
+- packageName: dbt-labs/dbt_utils
+  version: 1.3.3

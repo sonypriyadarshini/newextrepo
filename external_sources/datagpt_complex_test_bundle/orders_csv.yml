@@ -1,0 +1,32 @@
+providerType: "Arrow"
+fields:
+- name: "order_id"
+  dataType:
+    type: "utf8"
+- name: "country"
+  dataType:
+    type: "utf8"
+- name: "product_id"
+  dataType:
+    type: "utf8"
+- name: "quantity"
+  dataType:
+    type: "int64"
+- name: "unit_price"
+  dataType:
+    type: "float64"
+- name: "discount_pct"
+  dataType:
+    type: "float64"
+- name: "status"
+  dataType:
+    type: "utf8"
+- name: "channel"
+  dataType:
+    type: "utf8"
+- name: "order_date"
+  dataType:
+    type: "utf8"
+- name: "currency"
+  dataType:
+    type: "utf8"

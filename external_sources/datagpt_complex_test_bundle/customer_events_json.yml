@@ -1,0 +1,38 @@
+providerType: "Arrow"
+fields:
+- name: "event_id"
+  dataType:
+    type: "utf8"
+- name: "customer"
+  dataType:
+    type: "Struct"
+    fields:
+    - name: "id"
+      dataType:
+        type: "utf8"
+    - name: "country"
+      dataType:
+        type: "utf8"
+- name: "event_type"
+  dataType:
+    type: "utf8"
+- name: "metadata"
+  dataType:
+    type: "Struct"
+    fields:
+    - name: "channel"
+      dataType:
+        type: "utf8"
+    - name: "device"
+      dataType:
+        type: "utf8"
+    - name: "attributes"
+      dataType:
+        type: "Struct"
+        fields:
+        - name: "campaign"
+          dataType:
+            type: "utf8"
+        - name: "score"
+          dataType:
+            type: "float64"

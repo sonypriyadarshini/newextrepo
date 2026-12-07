@@ -1,0 +1,11 @@
+providerType: "Arrow"
+fields:
+- name: "month"
+  dataType:
+    type: "utf8"
+- name: "country"
+  dataType:
+    type: "utf8"
+- name: "sales_target"
+  dataType:
+    type: "float64"

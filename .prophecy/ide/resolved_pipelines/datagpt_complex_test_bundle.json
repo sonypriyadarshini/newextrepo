@@ -1,0 +1,749 @@
+{
+  "id" : "datagpt_complex_test_bundle",
+  "metainfo" : {
+    "label" : "datagpt_complex_test_bundle",
+    "autoLayout" : false,
+    "version" : 1,
+    "configuration" : {
+      "schema" : {
+        "type" : "record",
+        "fields" : [ ]
+      }
+    },
+    "isTranspiledPipeline" : false,
+    "processesVsModelFiles" : {
+      "orders_enriched##lpqTbfLZ" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__orders_enriched.sql",
+      "ta_targets_vs_ac##Z2UCKNng" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__target_attainment.sql",
+      "monthly_targets_csv_jy3JohEjYP" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__target_attainment.sql",
+      "ta_actuals_by_co##beC0VEZg" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__target_attainment.sql",
+      "customers_csv_iubYPIP91P" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__orders_enriched.sql",
+      "orders_enriched_QDWvwLEI" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__target_attainment.sql",
+      "customer_events_json_1x0k8I8XtL" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__customer_activity.sql",
+      "order_customer_map_csv_pcAJoHrJtZ" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__orders_enriched.sql",
+      "oe_orders_dup_co##xCadDQYm" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__orders_enriched.sql",
+      "ca_events_flat##uVbGz7nY" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__customer_activity.sql",
+      "orders_csv_jY44uinsg4" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__orders_enriched.sql",
+      "oe_orders_dedup##ZVaGzWTc" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__orders_enriched.sql",
+      "customer_activity_hxAxHoim" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__customer_activity.sql",
+      "products_csv_O5Jo5Ok395" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__orders_enriched.sql",
+      "customer_activit##V4Z2cfj5" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__customer_activity.sql",
+      "ca_orders_by_cus##kVDZbNm6" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__customer_activity.sql",
+      "target_attainment_kl9h4EBU" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__target_attainment.sql",
+      "target_attainmen##P2oC9p0b" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__target_attainment.sql",
+      "ca_events_by_cus##DZl8Ed6p" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__customer_activity.sql",
+      "ca_orders_with_c##n7hPvASk" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__customer_activity.sql",
+      "oe_map_dedup##rROECH60" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__orders_enriched.sql",
+      "oe_orders_joined##rrxY1nUa" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__orders_enriched.sql"
+    }
+  },
+  "processes" : {
+    "rmEIVDiTSh" : {
+      "id" : "rmEIVDiTSh",
+      "component" : "OrchestrationSource",
+      "kind" : "ProphecyFileSystemSource",
+      "metadata" : {
+        "label" : "orders_csv",
+        "x" : 20,
+        "y" : 20
+      },
+      "properties" : {
+        "connector" : {
+          "kind" : "ProphecyFileSystem",
+          "properties" : {
+            "id" : "ProphecyFileSystem"
+          },
+          "type" : "connector"
+        },
+        "format" : {
+          "kind" : "csv",
+          "category" : "file",
+          "properties" : {
+            "masterSchemaFilePath" : null,
+            "allowLazyQuotes" : false,
+            "appendRecordIdColumn" : null,
+            "skipTopRows" : null,
+            "allowEmptyColumnNames" : true,
+            "description" : null,
+            "separator" : ",",
+            "inferenceDataSamplingLimit" : null,
+            "nullValue" : "",
+            "enableSchemaMerging" : false,
+            "encoding" : "UTF-8",
+            "enforceSchema" : null,
+            "schema" : {
+              "providerType" : "Arrow",
+              "fields" : [ {
+                "name" : "order_id",
+                "dataType" : {
+                  "type" : "utf8"
+                }
+              }, {
+                "name" : "country",
+                "dataType" : {
+                  "type" : "utf8"
+                }
+              }, {
+                "name" : "product_id",
+                "dataType" : {
+                  "type" : "utf8"
+                }
+              }, {
+                "name" : "quantity",
+                "dataType" : {
+                  "type" : "int64"
+                }
+              }, {
+                "name" : "unit_price",
+                "dataType" : {
+                  "type" : "float64"
+                }
+              }, {
+                "name" : "discount_pct",
+                "dataType" : {
+                  "type" : "float64"
+                }
+              }, {
+                "name" : "status",
+                "dataType" : {
+                  "type" : "utf8"
+                }
+              }, {
+                "name" : "channel",
+                "dataType" : {
+                  "type" : "utf8"
+                }
+              }, {
+                "name" : "order_date",
+                "dataType" : {
+                  "type" : "utf8"
+                }
+              }, {
+                "name" : "currency",
+                "dataType" : {
+                  "type" : "utf8"
+                }
+              } ]
+            },
+            "comment" : null,
+            "allowReadingIncompleteRows" : false,
+            "header" : true,
+            "recordIdColumnName" : null,
+            "defaultColumnPrefix" : null
+          }
+        },
+        "properties" : {
+          "fileOperationProperties" : {
+            "includeFileNameColumn" : false,
+            "includeSheetNameColumn" : true,
+            "fileLoadingType" : "filepath"
+          },
+          "filePath" : "/users/sony@prophecy.io/user-uploads/datagpt_complex_test_bundle/complex_orders.csv"
+        }
+      },
+      "ports" : {
+        "inputs" : [ ],
+        "outputs" : [ {
+          "id" : "jY44uinsg4",
+          "slug" : "out0"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    },
+    "orders_enriched##lpqTbfLZ" : {
+      "id" : "orders_enriched##lpqTbfLZ",
+      "component" : "Model",
+      "metadata" : {
+        "label" : "datagpt_complex_test_bundle__orders_enriched",
+        "phase" : 0
+      },
+      "properties" : {
+        "modelName" : "datagpt_complex_test_bundle__orders_enriched"
+      },
+      "visualMetaInfo" : {
+        "lastNodeProcessIds" : [ "orders_enriched_QDWvwLEI" ],
+        "skipIfZeroRows" : false,
+        "visualProcessIds" : [ "orders_enriched_QDWvwLEI", "orders_enriched##lpqTbfLZ", "oe_orders_joined##rrxY1nUa", "products_csv_O5Jo5Ok395", "customers_csv_iubYPIP91P", "oe_orders_dedup##ZVaGzWTc", "oe_map_dedup##rROECH60", "order_customer_map_csv_pcAJoHrJtZ", "oe_orders_dup_co##xCadDQYm", "orders_csv_jY44uinsg4" ],
+        "type" : "ephemeral",
+        "isTemporaryTable" : true
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "n1mcJQBV",
+          "slug" : "in_0"
+        }, {
+          "id" : "aZUjxHMa",
+          "slug" : "in_1"
+        }, {
+          "id" : "TdxyTpqm",
+          "slug" : "in_2"
+        }, {
+          "id" : "zVnUDsWF",
+          "slug" : "in_3"
+        } ],
+        "outputs" : [ {
+          "id" : "QDWvwLEI",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    },
+    "rKjsrK9w2t" : {
+      "id" : "rKjsrK9w2t",
+      "component" : "OrchestrationSource",
+      "kind" : "ProphecyFileSystemSource",
+      "metadata" : {
+        "label" : "customer_events_json",
+        "x" : 880,
+        "y" : 620
+      },
+      "properties" : {
+        "connector" : {
+          "kind" : "ProphecyFileSystem",
+          "properties" : {
+            "id" : "ProphecyFileSystem"
+          },
+          "type" : "connector"
+        },
+        "format" : {
+          "kind" : "json",
+          "category" : "file",
+          "properties" : {
+            "description" : null,
+            "inferenceDataSamplingLimit" : null,
+            "multiDoc" : false,
+            "schema" : {
+              "providerType" : "Arrow",
+              "fields" : [ {
+                "name" : "event_id",
+                "dataType" : {
+                  "type" : "utf8"
+                }
+              }, {
+                "name" : "customer",
+                "dataType" : {
+                  "type" : "Struct",
+                  "fields" : [ {
+                    "name" : "id",
+                    "dataType" : {
+                      "type" : "utf8"
+                    }
+                  }, {
+                    "name" : "country",
+                    "dataType" : {
+                      "type" : "utf8"
+                    }
+                  } ]
+                }
+              }, {
+                "name" : "event_type",
+                "dataType" : {
+                  "type" : "utf8"
+                }
+              }, {
+                "name" : "metadata",
+                "dataType" : {
+                  "type" : "Struct",
+                  "fields" : [ {
+                    "name" : "channel",
+                    "dataType" : {
+                      "type" : "utf8"
+                    }
+                  }, {
+                    "name" : "device",
+                    "dataType" : {
+                      "type" : "utf8"
+                    }
+                  }, {
+                    "name" : "attributes",
+                    "dataType" : {
+                      "type" : "Struct",
+                      "fields" : [ {
+                        "name" : "campaign",
+                        "dataType" : {
+                          "type" : "utf8"
+                        }
+                      }, {
+                        "name" : "score",
+                        "dataType" : {
+                          "type" : "float64"
+                        }
+                      } ]
+                    }
+                  } ]
+                }
+              } ]
+            }
+          }
+        },
+        "properties" : {
+          "fileOperationProperties" : {
+            "includeFileNameColumn" : false,
+            "includeSheetNameColumn" : true,
+            "fileLoadingType" : "filepath"
+          },
+          "filePath" : "/users/sony@prophecy.io/user-uploads/datagpt_complex_test_bundle/customer_events.json"
+        }
+      },
+      "ports" : {
+        "inputs" : [ ],
+        "outputs" : [ {
+          "id" : "1x0k8I8XtL",
+          "slug" : "out0"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    },
+    "oJMjhCreUX" : {
+      "id" : "oJMjhCreUX",
+      "component" : "OrchestrationSource",
+      "kind" : "ProphecyFileSystemSource",
+      "metadata" : {
+        "label" : "monthly_targets_csv",
+        "x" : 1080,
+        "y" : 20
+      },
+      "properties" : {
+        "connector" : {
+          "kind" : "ProphecyFileSystem",
+          "properties" : {
+            "id" : "ProphecyFileSystem"
+          },
+          "type" : "connector"
+        },
+        "format" : {
+          "kind" : "csv",
+          "category" : "file",
+          "properties" : {
+            "masterSchemaFilePath" : null,
+            "allowLazyQuotes" : false,
+            "appendRecordIdColumn" : null,
+            "skipTopRows" : null,
+            "allowEmptyColumnNames" : true,
+            "description" : null,
+            "separator" : ",",
+            "inferenceDataSamplingLimit" : null,
+            "nullValue" : "",
+            "enableSchemaMerging" : false,
+            "encoding" : "UTF-8",
+            "enforceSchema" : null,
+            "schema" : {
+              "providerType" : "Arrow",
+              "fields" : [ {
+                "name" : "month",
+                "dataType" : {
+                  "type" : "utf8"
+                }
+              }, {
+                "name" : "country",
+                "dataType" : {
+                  "type" : "utf8"
+                }
+              }, {
+                "name" : "sales_target",
+                "dataType" : {
+                  "type" : "float64"
+                }
+              } ]
+            },
+            "comment" : null,
+            "allowReadingIncompleteRows" : false,
+            "header" : true,
+            "recordIdColumnName" : null,
+            "defaultColumnPrefix" : null
+          }
+        },
+        "properties" : {
+          "fileOperationProperties" : {
+            "includeFileNameColumn" : false,
+            "includeSheetNameColumn" : true,
+            "fileLoadingType" : "filepath"
+          },
+          "filePath" : "/users/sony@prophecy.io/user-uploads/datagpt_complex_test_bundle/monthly_targets.csv"
+        }
+      },
+      "ports" : {
+        "inputs" : [ ],
+        "outputs" : [ {
+          "id" : "jy3JohEjYP",
+          "slug" : "out0"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    },
+    "JW3o1L4wnD" : {
+      "id" : "JW3o1L4wnD",
+      "component" : "OrchestrationSource",
+      "kind" : "ProphecyFileSystemSource",
+      "metadata" : {
+        "label" : "order_customer_map_csv",
+        "x" : 220,
+        "y" : 420
+      },
+      "properties" : {
+        "connector" : {
+          "kind" : "ProphecyFileSystem",
+          "properties" : {
+            "id" : "ProphecyFileSystem"
+          },
+          "type" : "connector"
+        },
+        "format" : {
+          "kind" : "csv",
+          "category" : "file",
+          "properties" : {
+            "masterSchemaFilePath" : null,
+            "allowLazyQuotes" : false,
+            "appendRecordIdColumn" : null,
+            "skipTopRows" : null,
+            "allowEmptyColumnNames" : true,
+            "description" : null,
+            "separator" : ",",
+            "inferenceDataSamplingLimit" : null,
+            "nullValue" : "",
+            "enableSchemaMerging" : false,
+            "encoding" : "UTF-8",
+            "enforceSchema" : null,
+            "schema" : {
+              "providerType" : "Arrow",
+              "fields" : [ {
+                "name" : "order_id",
+                "dataType" : {
+                  "type" : "utf8"
+                }
+              }, {
+                "name" : "customer_id",
+                "dataType" : {
+                  "type" : "utf8"
+                }
+              } ]
+            },
+            "comment" : null,
+            "allowReadingIncompleteRows" : false,
+            "header" : true,
+            "recordIdColumnName" : null,
+            "defaultColumnPrefix" : null
+          }
+        },
+        "properties" : {
+          "fileOperationProperties" : {
+            "includeFileNameColumn" : false,
+            "includeSheetNameColumn" : true,
+            "fileLoadingType" : "filepath"
+          },
+          "filePath" : "/users/sony@prophecy.io/user-uploads/datagpt_complex_test_bundle/order_customer_map.csv"
+        }
+      },
+      "ports" : {
+        "inputs" : [ ],
+        "outputs" : [ {
+          "id" : "pcAJoHrJtZ",
+          "slug" : "out0"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    },
+    "customer_activit##V4Z2cfj5" : {
+      "id" : "customer_activit##V4Z2cfj5",
+      "component" : "Model",
+      "metadata" : {
+        "label" : "datagpt_complex_test_bundle__customer_activity",
+        "phase" : 0
+      },
+      "properties" : {
+        "modelName" : "datagpt_complex_test_bundle__customer_activity"
+      },
+      "visualMetaInfo" : {
+        "lastNodeProcessIds" : [ "customer_activity_hxAxHoim" ],
+        "skipIfZeroRows" : false,
+        "visualProcessIds" : [ "customer_activity_hxAxHoim", "customer_activit##V4Z2cfj5", "ca_orders_by_cus##kVDZbNm6", "ca_events_by_cus##DZl8Ed6p", "ca_orders_with_c##n7hPvASk", "orders_enriched_QDWvwLEI", "ca_events_flat##uVbGz7nY", "customer_events_json_1x0k8I8XtL" ],
+        "type" : "ephemeral",
+        "isTemporaryTable" : true
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "rH9st0UH",
+          "slug" : "in_0"
+        }, {
+          "id" : "yRliUor5",
+          "slug" : "in_1"
+        } ],
+        "outputs" : [ {
+          "id" : "hxAxHoim",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    },
+    "target_attainmen##P2oC9p0b" : {
+      "id" : "target_attainmen##P2oC9p0b",
+      "component" : "Model",
+      "metadata" : {
+        "label" : "datagpt_complex_test_bundle__target_attainment",
+        "phase" : 0
+      },
+      "properties" : {
+        "modelName" : "datagpt_complex_test_bundle__target_attainment"
+      },
+      "visualMetaInfo" : {
+        "lastNodeProcessIds" : [ "target_attainment_kl9h4EBU" ],
+        "skipIfZeroRows" : false,
+        "visualProcessIds" : [ "target_attainment_kl9h4EBU", "target_attainmen##P2oC9p0b", "ta_targets_vs_ac##Z2UCKNng", "monthly_targets_csv_jy3JohEjYP", "ta_actuals_by_co##beC0VEZg", "orders_enriched_QDWvwLEI" ],
+        "type" : "ephemeral",
+        "isTemporaryTable" : true
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "O0DGWDim",
+          "slug" : "in_0"
+        }, {
+          "id" : "rpmCaaxu",
+          "slug" : "in_1"
+        } ],
+        "outputs" : [ {
+          "id" : "kl9h4EBU",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    },
+    "vb9lkry3vA" : {
+      "id" : "vb9lkry3vA",
+      "component" : "OrchestrationSource",
+      "kind" : "ProphecyFileSystemSource",
+      "metadata" : {
+        "label" : "customers_csv",
+        "x" : 420,
+        "y" : 620
+      },
+      "properties" : {
+        "connector" : {
+          "kind" : "ProphecyFileSystem",
+          "properties" : {
+            "id" : "ProphecyFileSystem"
+          },
+          "type" : "connector"
+        },
+        "format" : {
+          "kind" : "csv",
+          "category" : "file",
+          "properties" : {
+            "masterSchemaFilePath" : null,
+            "allowLazyQuotes" : false,
+            "appendRecordIdColumn" : null,
+            "skipTopRows" : null,
+            "allowEmptyColumnNames" : true,
+            "description" : null,
+            "separator" : ",",
+            "inferenceDataSamplingLimit" : null,
+            "nullValue" : "",
+            "enableSchemaMerging" : false,
+            "encoding" : "UTF-8",
+            "enforceSchema" : null,
+            "schema" : {
+              "providerType" : "Arrow",
+              "fields" : [ {
+                "name" : "customer_id",
+                "dataType" : {
+                  "type" : "utf8"
+                }
+              }, {
+                "name" : "country",
+                "dataType" : {
+                  "type" : "utf8"
+                }
+              }, {
+                "name" : "customer_segment",
+                "dataType" : {
+                  "type" : "utf8"
+                }
+              }, {
+                "name" : "account_status",
+                "dataType" : {
+                  "type" : "utf8"
+                }
+              }, {
+                "name" : "lifetime_orders",
+                "dataType" : {
+                  "type" : "int64"
+                }
+              }, {
+                "name" : "lifetime_value",
+                "dataType" : {
+                  "type" : "float64"
+                }
+              } ]
+            },
+            "comment" : null,
+            "allowReadingIncompleteRows" : false,
+            "header" : true,
+            "recordIdColumnName" : null,
+            "defaultColumnPrefix" : null
+          }
+        },
+        "properties" : {
+          "fileOperationProperties" : {
+            "includeFileNameColumn" : false,
+            "includeSheetNameColumn" : true,
+            "fileLoadingType" : "filepath"
+          },
+          "filePath" : "/users/sony@prophecy.io/user-uploads/datagpt_complex_test_bundle/customer_master.csv"
+        }
+      },
+      "ports" : {
+        "inputs" : [ ],
+        "outputs" : [ {
+          "id" : "iubYPIP91P",
+          "slug" : "out0"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    },
+    "lCw7w8h0lS" : {
+      "id" : "lCw7w8h0lS",
+      "component" : "OrchestrationSource",
+      "kind" : "ProphecyFileSystemSource",
+      "metadata" : {
+        "label" : "products_csv",
+        "x" : 420,
+        "y" : 220
+      },
+      "properties" : {
+        "connector" : {
+          "kind" : "ProphecyFileSystem",
+          "properties" : {
+            "id" : "ProphecyFileSystem"
+          },
+          "type" : "connector"
+        },
+        "format" : {
+          "kind" : "csv",
+          "category" : "file",
+          "properties" : {
+            "masterSchemaFilePath" : null,
+            "allowLazyQuotes" : false,
+            "appendRecordIdColumn" : null,
+            "skipTopRows" : null,
+            "allowEmptyColumnNames" : true,
+            "description" : null,
+            "separator" : ",",
+            "inferenceDataSamplingLimit" : null,
+            "nullValue" : "",
+            "enableSchemaMerging" : false,
+            "encoding" : "UTF-8",
+            "enforceSchema" : null,
+            "schema" : {
+              "providerType" : "Arrow",
+              "fields" : [ {
+                "name" : "product_id",
+                "dataType" : {
+                  "type" : "utf8"
+                }
+              }, {
+                "name" : "product_name",
+                "dataType" : {
+                  "type" : "utf8"
+                }
+              }, {
+                "name" : "category",
+                "dataType" : {
+                  "type" : "utf8"
+                }
+              }, {
+                "name" : "segment",
+                "dataType" : {
+                  "type" : "utf8"
+                }
+              }, {
+                "name" : "supplier_id",
+                "dataType" : {
+                  "type" : "utf8"
+                }
+              }, {
+                "name" : "list_price",
+                "dataType" : {
+                  "type" : "float64"
+                }
+              }, {
+                "name" : "cost",
+                "dataType" : {
+                  "type" : "float64"
+                }
+              } ]
+            },
+            "comment" : null,
+            "allowReadingIncompleteRows" : false,
+            "header" : true,
+            "recordIdColumnName" : null,
+            "defaultColumnPrefix" : null
+          }
+        },
+        "properties" : {
+          "fileOperationProperties" : {
+            "includeFileNameColumn" : false,
+            "includeSheetNameColumn" : true,
+            "fileLoadingType" : "filepath"
+          },
+          "filePath" : "/users/sony@prophecy.io/user-uploads/datagpt_complex_test_bundle/product_master.csv"
+        }
+      },
+      "ports" : {
+        "inputs" : [ ],
+        "outputs" : [ {
+          "id" : "O5Jo5Ok395",
+          "slug" : "out0"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    }
+  },
+  "connections" : [ {
+    "id" : "927166d1d3cfaa28b638",
+    "source" : "oJMjhCreUX",
+    "sourcePort" : "jy3JohEjYP",
+    "target" : "target_attainmen##P2oC9p0b",
+    "targetPort" : "O0DGWDim"
+  }, {
+    "id" : "a63e5e0783a9e007ee7e",
+    "source" : "rKjsrK9w2t",
+    "sourcePort" : "1x0k8I8XtL",
+    "target" : "customer_activit##V4Z2cfj5",
+    "targetPort" : "rH9st0UH"
+  }, {
+    "id" : "903a0cc6d75980d140df",
+    "source" : "rmEIVDiTSh",
+    "sourcePort" : "jY44uinsg4",
+    "target" : "orders_enriched##lpqTbfLZ",
+    "targetPort" : "n1mcJQBV"
+  }, {
+    "id" : "2418ebf2d63fa12ad768",
+    "source" : "JW3o1L4wnD",
+    "sourcePort" : "pcAJoHrJtZ",
+    "target" : "orders_enriched##lpqTbfLZ",
+    "targetPort" : "aZUjxHMa"
+  }, {
+    "id" : "842b4c0ae8c1a05f78f7",
+    "source" : "lCw7w8h0lS",
+    "sourcePort" : "O5Jo5Ok395",
+    "target" : "orders_enriched##lpqTbfLZ",
+    "targetPort" : "TdxyTpqm"
+  }, {
+    "id" : "ad453188cf232f47ee2b",
+    "source" : "vb9lkry3vA",
+    "sourcePort" : "iubYPIP91P",
+    "target" : "orders_enriched##lpqTbfLZ",
+    "targetPort" : "zVnUDsWF"
+  }, {
+    "id" : "223852058cbc1311f31a",
+    "source" : "orders_enriched##lpqTbfLZ",
+    "sourcePort" : "QDWvwLEI",
+    "target" : "target_attainmen##P2oC9p0b",
+    "targetPort" : "rpmCaaxu"
+  }, {
+    "id" : "8cafb5d88a2bfbbf640e",
+    "source" : "orders_enriched##lpqTbfLZ",
+    "sourcePort" : "QDWvwLEI",
+    "target" : "customer_activit##V4Z2cfj5",
+    "targetPort" : "yRliUor5"
+  } ],
+  "component" : "Pipeline"
+}

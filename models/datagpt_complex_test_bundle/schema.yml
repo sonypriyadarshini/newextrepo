@@ -1,0 +1,12 @@
+---
+version: 2
+models:
+- name: "datagpt_complex_test_bundle__customer_activity"
+  tags:
+  - "prophecy_temp"
+- name: "datagpt_complex_test_bundle__orders_enriched"
+  tags:
+  - "prophecy_temp"
+- name: "datagpt_complex_test_bundle__target_attainment"
+  tags:
+  - "prophecy_temp"

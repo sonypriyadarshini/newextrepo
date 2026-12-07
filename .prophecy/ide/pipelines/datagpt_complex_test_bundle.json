@@ -1,0 +1,1795 @@
+{
+  "id" : "datagpt_complex_test_bundle",
+  "metainfo" : {
+    "label" : "datagpt_complex_test_bundle",
+    "autoLayout" : false,
+    "version" : 1,
+    "configuration" : {
+      "schema" : {
+        "type" : "record",
+        "fields" : [ ]
+      }
+    },
+    "isTranspiledPipeline" : false,
+    "processesVsModelFiles" : {
+      "orders_enriched##lpqTbfLZ" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__orders_enriched.sql",
+      "ta_targets_vs_ac##Z2UCKNng" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__target_attainment.sql",
+      "monthly_targets_csv_jy3JohEjYP" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__target_attainment.sql",
+      "ta_actuals_by_co##beC0VEZg" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__target_attainment.sql",
+      "customers_csv_iubYPIP91P" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__orders_enriched.sql",
+      "orders_enriched_QDWvwLEI" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__target_attainment.sql",
+      "customer_events_json_1x0k8I8XtL" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__customer_activity.sql",
+      "order_customer_map_csv_pcAJoHrJtZ" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__orders_enriched.sql",
+      "oe_orders_dup_co##xCadDQYm" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__orders_enriched.sql",
+      "ca_events_flat##uVbGz7nY" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__customer_activity.sql",
+      "orders_csv_jY44uinsg4" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__orders_enriched.sql",
+      "oe_orders_dedup##ZVaGzWTc" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__orders_enriched.sql",
+      "customer_activity_hxAxHoim" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__customer_activity.sql",
+      "products_csv_O5Jo5Ok395" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__orders_enriched.sql",
+      "customer_activit##V4Z2cfj5" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__customer_activity.sql",
+      "ca_orders_by_cus##kVDZbNm6" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__customer_activity.sql",
+      "target_attainment_kl9h4EBU" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__target_attainment.sql",
+      "target_attainmen##P2oC9p0b" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__target_attainment.sql",
+      "ca_events_by_cus##DZl8Ed6p" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__customer_activity.sql",
+      "ca_orders_with_c##n7hPvASk" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__customer_activity.sql",
+      "oe_map_dedup##rROECH60" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__orders_enriched.sql",
+      "oe_orders_joined##rrxY1nUa" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__orders_enriched.sql"
+    }
+  },
+  "processes" : {
+    "rmEIVDiTSh" : {
+      "id" : "rmEIVDiTSh",
+      "component" : "OrchestrationSource",
+      "kind" : "ProphecyFileSystemSource",
+      "metadata" : {
+        "label" : "orders_csv",
+        "x" : 20,
+        "y" : 20
+      },
+      "properties" : {
+        "connector" : {
+          "kind" : "ProphecyFileSystem",
+          "properties" : {
+            "id" : "ProphecyFileSystem"
+          },
+          "type" : "connector"
+        },
+        "format" : {
+          "kind" : "csv",
+          "category" : "file",
+          "properties" : {
+            "masterSchemaFilePath" : null,
+            "allowLazyQuotes" : false,
+            "appendRecordIdColumn" : null,
+            "skipTopRows" : null,
+            "allowEmptyColumnNames" : true,
+            "description" : null,
+            "separator" : ",",
+            "inferenceDataSamplingLimit" : null,
+            "nullValue" : "",
+            "enableSchemaMerging" : false,
+            "encoding" : "UTF-8",
+            "enforceSchema" : null,
+            "schema" : {
+              "providerType" : "Arrow",
+              "fields" : [ {
+                "name" : "order_id",
+                "dataType" : {
+                  "type" : "utf8"
+                }
+              }, {
+                "name" : "country",
+                "dataType" : {
+                  "type" : "utf8"
+                }
+              }, {
+                "name" : "product_id",
+                "dataType" : {
+                  "type" : "utf8"
+                }
+              }, {
+                "name" : "quantity",
+                "dataType" : {
+                  "type" : "int64"
+                }
+              }, {
+                "name" : "unit_price",
+                "dataType" : {
+                  "type" : "float64"
+                }
+              }, {
+                "name" : "discount_pct",
+                "dataType" : {
+                  "type" : "float64"
+                }
+              }, {
+                "name" : "status",
+                "dataType" : {
+                  "type" : "utf8"
+                }
+              }, {
+                "name" : "channel",
+                "dataType" : {
+                  "type" : "utf8"
+                }
+              }, {
+                "name" : "order_date",
+                "dataType" : {
+                  "type" : "utf8"
+                }
+              }, {
+                "name" : "currency",
+                "dataType" : {
+                  "type" : "utf8"
+                }
+              } ]
+            },
+            "comment" : null,
+            "allowReadingIncompleteRows" : false,
+            "header" : true,
+            "recordIdColumnName" : null,
+            "defaultColumnPrefix" : null
+          }
+        },
+        "properties" : {
+          "fileOperationProperties" : {
+            "includeFileNameColumn" : false,
+            "includeSheetNameColumn" : true,
+            "fileLoadingType" : "filepath"
+          },
+          "filePath" : "/users/sony@prophecy.io/user-uploads/datagpt_complex_test_bundle/complex_orders.csv"
+        }
+      },
+      "ports" : {
+        "inputs" : [ ],
+        "outputs" : [ {
+          "id" : "jY44uinsg4",
+          "slug" : "out0"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    },
+    "orders_enriched##lpqTbfLZ" : {
+      "id" : "orders_enriched##lpqTbfLZ",
+      "component" : "Reformat",
+      "metadata" : {
+        "label" : "orders_enriched",
+        "x" : 880,
+        "y" : 320,
+        "phase" : 0
+      },
+      "properties" : {
+        "columnsSelector" : [ ],
+        "expressions" : [ {
+          "expression" : {
+            "expression" : "order_id"
+          },
+          "_row_id" : "1744782001"
+        }, {
+          "expression" : {
+            "expression" : "order_date"
+          },
+          "_row_id" : "938927079"
+        }, {
+          "expression" : {
+            "expression" : "order_month"
+          },
+          "_row_id" : "790334341"
+        }, {
+          "expression" : {
+            "expression" : "country"
+          },
+          "_row_id" : "1087304999"
+        }, {
+          "expression" : {
+            "expression" : "channel"
+          },
+          "_row_id" : "1160894048"
+        }, {
+          "expression" : {
+            "expression" : "status"
+          },
+          "_row_id" : "1136508179"
+        }, {
+          "expression" : {
+            "expression" : "currency"
+          },
+          "_row_id" : "946383223"
+        }, {
+          "expression" : {
+            "expression" : "product_id"
+          },
+          "_row_id" : "765794226"
+        }, {
+          "expression" : {
+            "expression" : "product_name"
+          },
+          "_row_id" : "2040752205"
+        }, {
+          "expression" : {
+            "expression" : "category"
+          },
+          "_row_id" : "498562646"
+        }, {
+          "expression" : {
+            "expression" : "product_segment"
+          },
+          "_row_id" : "270991689"
+        }, {
+          "expression" : {
+            "expression" : "supplier_id"
+          },
+          "_row_id" : "224417018"
+        }, {
+          "expression" : {
+            "expression" : "customer_id"
+          },
+          "_row_id" : "1466915915"
+        }, {
+          "expression" : {
+            "expression" : "customer_segment"
+          },
+          "_row_id" : "318926230"
+        }, {
+          "expression" : {
+            "expression" : "account_status"
+          },
+          "_row_id" : "707417293"
+        }, {
+          "expression" : {
+            "expression" : "quantity"
+          },
+          "_row_id" : "418573005"
+        }, {
+          "expression" : {
+            "expression" : "unit_price"
+          },
+          "_row_id" : "1916431912"
+        }, {
+          "expression" : {
+            "expression" : "unit_cost"
+          },
+          "_row_id" : "1554429505"
+        }, {
+          "expression" : {
+            "expression" : "discount_pct"
+          },
+          "_row_id" : "716409357"
+        }, {
+          "expression" : {
+            "expression" : "ROUND(quantity * unit_price, 2)"
+          },
+          "alias" : "gross_amount",
+          "_row_id" : "1774592256"
+        }, {
+          "expression" : {
+            "expression" : "ROUND(quantity * unit_price * (1 - discount_pct), 2)"
+          },
+          "alias" : "net_amount",
+          "_row_id" : "1136454011"
+        }, {
+          "expression" : {
+            "expression" : "ROUND(quantity * unit_price * (1 - discount_pct) - quantity * unit_cost, 2)"
+          },
+          "alias" : "gross_margin",
+          "_row_id" : "281289522"
+        }, {
+          "expression" : {
+            "expression" : "status = 'Completed'"
+          },
+          "alias" : "is_revenue_recognized",
+          "_row_id" : "201206408"
+        }, {
+          "expression" : {
+            "expression" : "discount_pct_raw IS NULL"
+          },
+          "alias" : "is_discount_missing",
+          "_row_id" : "1612423904"
+        }, {
+          "expression" : {
+            "expression" : "source_row_count > 1"
+          },
+          "alias" : "is_duplicate_in_source",
+          "_row_id" : "754451871"
+        }, {
+          "expression" : {
+            "expression" : "source_row_count - 1"
+          },
+          "alias" : "duplicate_rows_removed",
+          "_row_id" : "1365148908"
+        }, {
+          "expression" : {
+            "expression" : "is_product_matched"
+          },
+          "_row_id" : "978225934"
+        }, {
+          "expression" : {
+            "expression" : "is_order_mapped"
+          },
+          "_row_id" : "1000460983"
+        }, {
+          "expression" : {
+            "expression" : "is_customer_matched"
+          },
+          "_row_id" : "855504976"
+        } ]
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "FuWIvHHQ",
+          "slug" : "oe_orders_joined"
+        } ],
+        "outputs" : [ {
+          "id" : "QDWvwLEI",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    },
+    "ta_targets_vs_ac##Z2UCKNng" : {
+      "id" : "ta_targets_vs_ac##Z2UCKNng",
+      "component" : "Join",
+      "metadata" : {
+        "label" : "ta_targets_vs_actuals",
+        "x" : 1280,
+        "y" : 120,
+        "phase" : 0
+      },
+      "properties" : {
+        "conditions" : [ {
+          "alias" : "a",
+          "expression" : {
+            "expression" : "t.country = a.country AND t.month = a.order_month"
+          },
+          "joinType" : "FULL"
+        } ],
+        "expressions" : [ {
+          "expression" : {
+            "expression" : "COALESCE(t.country, a.country)"
+          },
+          "alias" : "country",
+          "_row_id" : "353712992"
+        }, {
+          "expression" : {
+            "expression" : "COALESCE(t.month, a.order_month)"
+          },
+          "alias" : "month",
+          "_row_id" : "388518078"
+        }, {
+          "expression" : {
+            "expression" : "t.sales_target"
+          },
+          "_row_id" : "1212229401"
+        }, {
+          "expression" : {
+            "expression" : "COALESCE(a.total_orders, 0)"
+          },
+          "alias" : "total_orders",
+          "_row_id" : "1162010135"
+        }, {
+          "expression" : {
+            "expression" : "COALESCE(a.completed_orders, 0)"
+          },
+          "alias" : "completed_orders",
+          "_row_id" : "1994225970"
+        }, {
+          "expression" : {
+            "expression" : "ROUND(COALESCE(a.completed_net_sales, 0), 2)"
+          },
+          "alias" : "completed_net_sales",
+          "_row_id" : "1827010252"
+        }, {
+          "expression" : {
+            "expression" : "ROUND(COALESCE(a.completed_gross_margin, 0), 2)"
+          },
+          "alias" : "completed_gross_margin",
+          "_row_id" : "894366564"
+        }, {
+          "expression" : {
+            "expression" : "ROUND(COALESCE(a.refunded_net_amount, 0), 2)"
+          },
+          "alias" : "refunded_net_amount",
+          "_row_id" : "1180980008"
+        }, {
+          "expression" : {
+            "expression" : "ROUND(COALESCE(a.completed_net_sales, 0) - t.sales_target, 2)"
+          },
+          "alias" : "variance_to_target",
+          "_row_id" : "1807612013"
+        }, {
+          "expression" : {
+            "expression" : "ROUND(COALESCE(a.completed_net_sales, 0) / NULLIF(t.sales_target, 0) * 100, 1)"
+          },
+          "alias" : "target_attainment_pct",
+          "_row_id" : "676828106"
+        }, {
+          "expression" : {
+            "expression" : "CASE\n  WHEN t.country IS NULL\n    THEN 'Actuals without target'\n  WHEN a.country IS NULL\n    THEN 'Target without actuals'\n  ELSE 'Matched'\nEND"
+          },
+          "alias" : "match_status",
+          "_row_id" : "408235570"
+        } ],
+        "activeTab" : "conditions",
+        "columnsSelector" : [ ],
+        "headAlias" : "t"
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "O0DGWDim",
+          "slug" : "t"
+        }, {
+          "id" : "puk8nT3P",
+          "slug" : "a"
+        } ],
+        "outputs" : [ {
+          "id" : "b28uGM8g",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    },
+    "ta_actuals_by_co##beC0VEZg" : {
+      "id" : "ta_actuals_by_co##beC0VEZg",
+      "component" : "Aggregate",
+      "metadata" : {
+        "label" : "ta_actuals_by_country_month",
+        "x" : 1080,
+        "y" : 220,
+        "phase" : 0
+      },
+      "properties" : {
+        "aggregate" : [ {
+          "expression" : {
+            "expression" : "country"
+          },
+          "_row_id" : "1786510705"
+        }, {
+          "expression" : {
+            "expression" : "order_month"
+          },
+          "_row_id" : "1166977646"
+        }, {
+          "expression" : {
+            "expression" : "COUNT(*)"
+          },
+          "alias" : "total_orders",
+          "_row_id" : "1014293236"
+        }, {
+          "expression" : {
+            "expression" : "SUM(CASE\n  WHEN is_revenue_recognized\n    THEN 1\n  ELSE 0\nEND)"
+          },
+          "alias" : "completed_orders",
+          "_row_id" : "529160413"
+        }, {
+          "expression" : {
+            "expression" : "SUM(CASE\n  WHEN is_revenue_recognized\n    THEN net_amount\n  ELSE 0\nEND)"
+          },
+          "alias" : "completed_net_sales",
+          "_row_id" : "1692135678"
+        }, {
+          "expression" : {
+            "expression" : "SUM(CASE\n  WHEN is_revenue_recognized\n    THEN gross_margin\n  ELSE 0\nEND)"
+          },
+          "alias" : "completed_gross_margin",
+          "_row_id" : "885108201"
+        }, {
+          "expression" : {
+            "expression" : "SUM(CASE\n  WHEN status = 'Refunded'\n    THEN net_amount\n  ELSE 0\nEND)"
+          },
+          "alias" : "refunded_net_amount",
+          "_row_id" : "1627791967"
+        } ],
+        "allowSelection" : true,
+        "condition" : {
+          "expression" : ""
+        },
+        "activeTab" : "aggregate",
+        "columnsSelector" : [ ],
+        "groupBy" : [ {
+          "expression" : {
+            "expression" : "country"
+          },
+          "_row_id" : "1525133847"
+        }, {
+          "expression" : {
+            "expression" : "order_month"
+          },
+          "_row_id" : "1005427817"
+        } ]
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "rpmCaaxu",
+          "slug" : "ta_orders_enriched"
+        } ],
+        "outputs" : [ {
+          "id" : "xBuTdm4V",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    },
+    "rKjsrK9w2t" : {
+      "id" : "rKjsrK9w2t",
+      "component" : "OrchestrationSource",
+      "kind" : "ProphecyFileSystemSource",
+      "metadata" : {
+        "label" : "customer_events_json",
+        "x" : 880,
+        "y" : 620
+      },
+      "properties" : {
+        "connector" : {
+          "kind" : "ProphecyFileSystem",
+          "properties" : {
+            "id" : "ProphecyFileSystem"
+          },
+          "type" : "connector"
+        },
+        "format" : {
+          "kind" : "json",
+          "category" : "file",
+          "properties" : {
+            "description" : null,
+            "inferenceDataSamplingLimit" : null,
+            "multiDoc" : false,
+            "schema" : {
+              "providerType" : "Arrow",
+              "fields" : [ {
+                "name" : "event_id",
+                "dataType" : {
+                  "type" : "utf8"
+                }
+              }, {
+                "name" : "customer",
+                "dataType" : {
+                  "type" : "Struct",
+                  "fields" : [ {
+                    "name" : "id",
+                    "dataType" : {
+                      "type" : "utf8"
+                    }
+                  }, {
+                    "name" : "country",
+                    "dataType" : {
+                      "type" : "utf8"
+                    }
+                  } ]
+                }
+              }, {
+                "name" : "event_type",
+                "dataType" : {
+                  "type" : "utf8"
+                }
+              }, {
+                "name" : "metadata",
+                "dataType" : {
+                  "type" : "Struct",
+                  "fields" : [ {
+                    "name" : "channel",
+                    "dataType" : {
+                      "type" : "utf8"
+                    }
+                  }, {
+                    "name" : "device",
+                    "dataType" : {
+                      "type" : "utf8"
+                    }
+                  }, {
+                    "name" : "attributes",
+                    "dataType" : {
+                      "type" : "Struct",
+                      "fields" : [ {
+                        "name" : "campaign",
+                        "dataType" : {
+                          "type" : "utf8"
+                        }
+                      }, {
+                        "name" : "score",
+                        "dataType" : {
+                          "type" : "float64"
+                        }
+                      } ]
+                    }
+                  } ]
+                }
+              } ]
+            }
+          }
+        },
+        "properties" : {
+          "fileOperationProperties" : {
+            "includeFileNameColumn" : false,
+            "includeSheetNameColumn" : true,
+            "fileLoadingType" : "filepath"
+          },
+          "filePath" : "/users/sony@prophecy.io/user-uploads/datagpt_complex_test_bundle/customer_events.json"
+        }
+      },
+      "ports" : {
+        "inputs" : [ ],
+        "outputs" : [ {
+          "id" : "1x0k8I8XtL",
+          "slug" : "out0"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    },
+    "oJMjhCreUX" : {
+      "id" : "oJMjhCreUX",
+      "component" : "OrchestrationSource",
+      "kind" : "ProphecyFileSystemSource",
+      "metadata" : {
+        "label" : "monthly_targets_csv",
+        "x" : 1080,
+        "y" : 20
+      },
+      "properties" : {
+        "connector" : {
+          "kind" : "ProphecyFileSystem",
+          "properties" : {
+            "id" : "ProphecyFileSystem"
+          },
+          "type" : "connector"
+        },
+        "format" : {
+          "kind" : "csv",
+          "category" : "file",
+          "properties" : {
+            "masterSchemaFilePath" : null,
+            "allowLazyQuotes" : false,
+            "appendRecordIdColumn" : null,
+            "skipTopRows" : null,
+            "allowEmptyColumnNames" : true,
+            "description" : null,
+            "separator" : ",",
+            "inferenceDataSamplingLimit" : null,
+            "nullValue" : "",
+            "enableSchemaMerging" : false,
+            "encoding" : "UTF-8",
+            "enforceSchema" : null,
+            "schema" : {
+              "providerType" : "Arrow",
+              "fields" : [ {
+                "name" : "month",
+                "dataType" : {
+                  "type" : "utf8"
+                }
+              }, {
+                "name" : "country",
+                "dataType" : {
+                  "type" : "utf8"
+                }
+              }, {
+                "name" : "sales_target",
+                "dataType" : {
+                  "type" : "float64"
+                }
+              } ]
+            },
+            "comment" : null,
+            "allowReadingIncompleteRows" : false,
+            "header" : true,
+            "recordIdColumnName" : null,
+            "defaultColumnPrefix" : null
+          }
+        },
+        "properties" : {
+          "fileOperationProperties" : {
+            "includeFileNameColumn" : false,
+            "includeSheetNameColumn" : true,
+            "fileLoadingType" : "filepath"
+          },
+          "filePath" : "/users/sony@prophecy.io/user-uploads/datagpt_complex_test_bundle/monthly_targets.csv"
+        }
+      },
+      "ports" : {
+        "inputs" : [ ],
+        "outputs" : [ {
+          "id" : "jy3JohEjYP",
+          "slug" : "out0"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    },
+    "oe_orders_dup_co##xCadDQYm" : {
+      "id" : "oe_orders_dup_co##xCadDQYm",
+      "component" : "WindowFunction",
+      "metadata" : {
+        "label" : "oe_orders_dup_count",
+        "x" : 220,
+        "y" : 20,
+        "phase" : 0
+      },
+      "properties" : {
+        "expressions" : [ {
+          "expression" : {
+            "expression" : "COUNT(*)"
+          },
+          "alias" : "source_row_count",
+          "_row_id" : "134487835"
+        } ],
+        "activeTab" : "partitionTab",
+        "columnsSelector" : [ ],
+        "partitionExpressions" : [ {
+          "expression" : {
+            "expression" : "order_id"
+          },
+          "_row_id" : "455745090"
+        } ],
+        "ordersBy" : [ ]
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "n1mcJQBV",
+          "slug" : "orders_csv"
+        } ],
+        "outputs" : [ {
+          "id" : "rLzx0SOj",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    },
+    "ca_events_flat##uVbGz7nY" : {
+      "id" : "ca_events_flat##uVbGz7nY",
+      "component" : "Reformat",
+      "metadata" : {
+        "label" : "ca_events_flat",
+        "x" : 1080,
+        "y" : 620,
+        "phase" : 0
+      },
+      "properties" : {
+        "columnsSelector" : [ ],
+        "expressions" : [ {
+          "expression" : {
+            "expression" : "event_id"
+          },
+          "_row_id" : "707545512"
+        }, {
+          "expression" : {
+            "expression" : "customer.id"
+          },
+          "alias" : "customer_id",
+          "_row_id" : "1097890959"
+        }, {
+          "expression" : {
+            "expression" : "customer.country"
+          },
+          "alias" : "event_country",
+          "_row_id" : "1332560782"
+        }, {
+          "expression" : {
+            "expression" : "event_type"
+          },
+          "_row_id" : "804729420"
+        }, {
+          "expression" : {
+            "expression" : "metadata.channel"
+          },
+          "alias" : "event_channel",
+          "_row_id" : "563578182"
+        }, {
+          "expression" : {
+            "expression" : "metadata.device"
+          },
+          "alias" : "event_device",
+          "_row_id" : "977457297"
+        }, {
+          "expression" : {
+            "expression" : "metadata.attributes.campaign"
+          },
+          "alias" : "campaign",
+          "_row_id" : "167825067"
+        }, {
+          "expression" : {
+            "expression" : "metadata.attributes.score"
+          },
+          "alias" : "engagement_score",
+          "_row_id" : "795456530"
+        } ]
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "rH9st0UH",
+          "slug" : "customer_events_json"
+        } ],
+        "outputs" : [ {
+          "id" : "BnyHWaGE",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    },
+    "JW3o1L4wnD" : {
+      "id" : "JW3o1L4wnD",
+      "component" : "OrchestrationSource",
+      "kind" : "ProphecyFileSystemSource",
+      "metadata" : {
+        "label" : "order_customer_map_csv",
+        "x" : 220,
+        "y" : 420
+      },
+      "properties" : {
+        "connector" : {
+          "kind" : "ProphecyFileSystem",
+          "properties" : {
+            "id" : "ProphecyFileSystem"
+          },
+          "type" : "connector"
+        },
+        "format" : {
+          "kind" : "csv",
+          "category" : "file",
+          "properties" : {
+            "masterSchemaFilePath" : null,
+            "allowLazyQuotes" : false,
+            "appendRecordIdColumn" : null,
+            "skipTopRows" : null,
+            "allowEmptyColumnNames" : true,
+            "description" : null,
+            "separator" : ",",
+            "inferenceDataSamplingLimit" : null,
+            "nullValue" : "",
+            "enableSchemaMerging" : false,
+            "encoding" : "UTF-8",
+            "enforceSchema" : null,
+            "schema" : {
+              "providerType" : "Arrow",
+              "fields" : [ {
+                "name" : "order_id",
+                "dataType" : {
+                  "type" : "utf8"
+                }
+              }, {
+                "name" : "customer_id",
+                "dataType" : {
+                  "type" : "utf8"
+                }
+              } ]
+            },
+            "comment" : null,
+            "allowReadingIncompleteRows" : false,
+            "header" : true,
+            "recordIdColumnName" : null,
+            "defaultColumnPrefix" : null
+          }
+        },
+        "properties" : {
+          "fileOperationProperties" : {
+            "includeFileNameColumn" : false,
+            "includeSheetNameColumn" : true,
+            "fileLoadingType" : "filepath"
+          },
+          "filePath" : "/users/sony@prophecy.io/user-uploads/datagpt_complex_test_bundle/order_customer_map.csv"
+        }
+      },
+      "ports" : {
+        "inputs" : [ ],
+        "outputs" : [ {
+          "id" : "pcAJoHrJtZ",
+          "slug" : "out0"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    },
+    "oe_orders_dedup##ZVaGzWTc" : {
+      "id" : "oe_orders_dedup##ZVaGzWTc",
+      "component" : "Deduplicate",
+      "metadata" : {
+        "label" : "oe_orders_dedup",
+        "x" : 420,
+        "y" : 20,
+        "phase" : 0
+      },
+      "properties" : {
+        "dedupColumns" : [ {
+          "expression" : {
+            "expression" : "order_id"
+          },
+          "_row_id" : "1261613011"
+        } ],
+        "dedupType" : "first",
+        "columnsSelector" : [ ],
+        "orders" : [ {
+          "expression" : {
+            "expression" : {
+              "expression" : "order_date"
+            },
+            "_row_id" : "205164207"
+          }
+        } ],
+        "useOrderBy" : true
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "NWIUMehN",
+          "slug" : "oe_orders_dup_count"
+        } ],
+        "outputs" : [ {
+          "id" : "uTMPoHhb",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    },
+    "customer_activit##V4Z2cfj5" : {
+      "id" : "customer_activit##V4Z2cfj5",
+      "component" : "Join",
+      "metadata" : {
+        "label" : "customer_activity",
+        "x" : 1480,
+        "y" : 520,
+        "phase" : 0
+      },
+      "properties" : {
+        "conditions" : [ {
+          "alias" : "e",
+          "expression" : {
+            "expression" : "o.customer_id = e.customer_id"
+          },
+          "joinType" : "FULL"
+        } ],
+        "expressions" : [ {
+          "expression" : {
+            "expression" : "COALESCE(o.customer_id, e.customer_id)"
+          },
+          "alias" : "customer_id",
+          "_row_id" : "242416626"
+        }, {
+          "expression" : {
+            "expression" : "o.customer_segment"
+          },
+          "_row_id" : "1306677305"
+        }, {
+          "expression" : {
+            "expression" : "o.account_status"
+          },
+          "_row_id" : "204568588"
+        }, {
+          "expression" : {
+            "expression" : "o.is_in_customer_master"
+          },
+          "_row_id" : "1974010793"
+        }, {
+          "expression" : {
+            "expression" : "COALESCE(o.total_orders, 0)"
+          },
+          "alias" : "total_orders",
+          "_row_id" : "197202769"
+        }, {
+          "expression" : {
+            "expression" : "COALESCE(o.completed_orders, 0)"
+          },
+          "alias" : "completed_orders",
+          "_row_id" : "2015820341"
+        }, {
+          "expression" : {
+            "expression" : "COALESCE(o.completed_net_sales, 0)"
+          },
+          "alias" : "completed_net_sales",
+          "_row_id" : "71641169"
+        }, {
+          "expression" : {
+            "expression" : "o.last_order_date"
+          },
+          "_row_id" : "502487256"
+        }, {
+          "expression" : {
+            "expression" : "COALESCE(e.total_events, 0)"
+          },
+          "alias" : "total_events",
+          "_row_id" : "145679609"
+        }, {
+          "expression" : {
+            "expression" : "COALESCE(e.purchase_events, 0)"
+          },
+          "alias" : "purchase_events",
+          "_row_id" : "1287285866"
+        }, {
+          "expression" : {
+            "expression" : "COALESCE(e.login_events, 0)"
+          },
+          "alias" : "login_events",
+          "_row_id" : "1940989308"
+        }, {
+          "expression" : {
+            "expression" : "COALESCE(e.support_events, 0)"
+          },
+          "alias" : "support_events",
+          "_row_id" : "688588939"
+        }, {
+          "expression" : {
+            "expression" : "COALESCE(e.refund_events, 0)"
+          },
+          "alias" : "refund_events",
+          "_row_id" : "1743175370"
+        }, {
+          "expression" : {
+            "expression" : "e.avg_engagement_score"
+          },
+          "_row_id" : "239766836"
+        }, {
+          "expression" : {
+            "expression" : "COALESCE(e.distinct_campaigns, 0)"
+          },
+          "alias" : "distinct_campaigns",
+          "_row_id" : "576769116"
+        }, {
+          "expression" : {
+            "expression" : "CASE\n  WHEN o.customer_id IS NULL\n    THEN 'Events only'\n  WHEN e.customer_id IS NULL\n    THEN 'Orders only'\n  ELSE 'Orders and events'\nEND"
+          },
+          "alias" : "activity_coverage",
+          "_row_id" : "1906000012"
+        } ],
+        "activeTab" : "conditions",
+        "columnsSelector" : [ ],
+        "headAlias" : "o"
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "rfK4mkbd",
+          "slug" : "o"
+        }, {
+          "id" : "zGXXErYC",
+          "slug" : "e"
+        } ],
+        "outputs" : [ {
+          "id" : "hxAxHoim",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    },
+    "ca_orders_by_cus##kVDZbNm6" : {
+      "id" : "ca_orders_by_cus##kVDZbNm6",
+      "component" : "Aggregate",
+      "metadata" : {
+        "label" : "ca_orders_by_customer",
+        "x" : 1280,
+        "y" : 420,
+        "phase" : 0
+      },
+      "properties" : {
+        "aggregate" : [ {
+          "expression" : {
+            "expression" : "customer_id"
+          },
+          "_row_id" : "1842695904"
+        }, {
+          "expression" : {
+            "expression" : "MAX(customer_segment)"
+          },
+          "alias" : "customer_segment",
+          "_row_id" : "2035367760"
+        }, {
+          "expression" : {
+            "expression" : "MAX(account_status)"
+          },
+          "alias" : "account_status",
+          "_row_id" : "962970735"
+        }, {
+          "expression" : {
+            "expression" : "MAX(CASE\n  WHEN is_customer_matched\n    THEN 1\n  ELSE 0\nEND) = 1"
+          },
+          "alias" : "is_in_customer_master",
+          "_row_id" : "1982317570"
+        }, {
+          "expression" : {
+            "expression" : "COUNT(*)"
+          },
+          "alias" : "total_orders",
+          "_row_id" : "1959623966"
+        }, {
+          "expression" : {
+            "expression" : "SUM(CASE\n  WHEN is_revenue_recognized\n    THEN 1\n  ELSE 0\nEND)"
+          },
+          "alias" : "completed_orders",
+          "_row_id" : "1349334673"
+        }, {
+          "expression" : {
+            "expression" : "ROUND(SUM(CASE\n  WHEN is_revenue_recognized\n    THEN net_amount\n  ELSE 0\nEND), 2)"
+          },
+          "alias" : "completed_net_sales",
+          "_row_id" : "276301419"
+        }, {
+          "expression" : {
+            "expression" : "MAX(order_date)"
+          },
+          "alias" : "last_order_date",
+          "_row_id" : "1531190831"
+        } ],
+        "allowSelection" : true,
+        "condition" : {
+          "expression" : ""
+        },
+        "activeTab" : "aggregate",
+        "columnsSelector" : [ ],
+        "groupBy" : [ {
+          "expression" : {
+            "expression" : "customer_id"
+          },
+          "_row_id" : "1533711782"
+        } ]
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "ELrKcslr",
+          "slug" : "ca_orders_with_customer"
+        } ],
+        "outputs" : [ {
+          "id" : "zRu1a5Fo",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    },
+    "target_attainmen##P2oC9p0b" : {
+      "id" : "target_attainmen##P2oC9p0b",
+      "component" : "OrderBy",
+      "metadata" : {
+        "label" : "target_attainment",
+        "x" : 1480,
+        "y" : 120,
+        "phase" : 0
+      },
+      "properties" : {
+        "columnsSelector" : [ ],
+        "orders" : [ {
+          "expression" : {
+            "expression" : "month"
+          },
+          "sortType" : "asc"
+        }, {
+          "expression" : {
+            "expression" : "country"
+          },
+          "sortType" : "asc"
+        } ]
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "MnZSlOOb",
+          "slug" : "ta_targets_vs_actuals"
+        } ],
+        "outputs" : [ {
+          "id" : "kl9h4EBU",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    },
+    "ca_events_by_cus##DZl8Ed6p" : {
+      "id" : "ca_events_by_cus##DZl8Ed6p",
+      "component" : "Aggregate",
+      "metadata" : {
+        "label" : "ca_events_by_customer",
+        "x" : 1280,
+        "y" : 620,
+        "phase" : 0
+      },
+      "properties" : {
+        "aggregate" : [ {
+          "expression" : {
+            "expression" : "customer_id"
+          },
+          "_row_id" : "1174749374"
+        }, {
+          "expression" : {
+            "expression" : "COUNT(*)"
+          },
+          "alias" : "total_events",
+          "_row_id" : "1641236236"
+        }, {
+          "expression" : {
+            "expression" : "SUM(CASE\n  WHEN event_type = 'purchase'\n    THEN 1\n  ELSE 0\nEND)"
+          },
+          "alias" : "purchase_events",
+          "_row_id" : "1542246760"
+        }, {
+          "expression" : {
+            "expression" : "SUM(CASE\n  WHEN event_type = 'login'\n    THEN 1\n  ELSE 0\nEND)"
+          },
+          "alias" : "login_events",
+          "_row_id" : "1272627529"
+        }, {
+          "expression" : {
+            "expression" : "SUM(CASE\n  WHEN event_type = 'support'\n    THEN 1\n  ELSE 0\nEND)"
+          },
+          "alias" : "support_events",
+          "_row_id" : "583407690"
+        }, {
+          "expression" : {
+            "expression" : "SUM(CASE\n  WHEN event_type = 'refund'\n    THEN 1\n  ELSE 0\nEND)"
+          },
+          "alias" : "refund_events",
+          "_row_id" : "245832611"
+        }, {
+          "expression" : {
+            "expression" : "ROUND(AVG(engagement_score), 3)"
+          },
+          "alias" : "avg_engagement_score",
+          "_row_id" : "341247167"
+        }, {
+          "expression" : {
+            "expression" : "COUNT(DISTINCT campaign)"
+          },
+          "alias" : "distinct_campaigns",
+          "_row_id" : "2144536417"
+        } ],
+        "allowSelection" : true,
+        "condition" : {
+          "expression" : ""
+        },
+        "activeTab" : "aggregate",
+        "columnsSelector" : [ ],
+        "groupBy" : [ {
+          "expression" : {
+            "expression" : "customer_id"
+          },
+          "_row_id" : "6132975"
+        } ]
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "SXMlxWMh",
+          "slug" : "ca_events_flat"
+        } ],
+        "outputs" : [ {
+          "id" : "BNmUuvWo",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    },
+    "ca_orders_with_c##n7hPvASk" : {
+      "id" : "ca_orders_with_c##n7hPvASk",
+      "component" : "Filter",
+      "metadata" : {
+        "label" : "ca_orders_with_customer",
+        "x" : 1080,
+        "y" : 420,
+        "phase" : 0
+      },
+      "properties" : {
+        "columnsSelector" : [ ],
+        "condition" : {
+          "expression" : "customer_id IS NOT NULL"
+        }
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "yRliUor5",
+          "slug" : "ca_orders_enriched"
+        } ],
+        "outputs" : [ {
+          "id" : "mWFGWk81",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    },
+    "vb9lkry3vA" : {
+      "id" : "vb9lkry3vA",
+      "component" : "OrchestrationSource",
+      "kind" : "ProphecyFileSystemSource",
+      "metadata" : {
+        "label" : "customers_csv",
+        "x" : 420,
+        "y" : 620
+      },
+      "properties" : {
+        "connector" : {
+          "kind" : "ProphecyFileSystem",
+          "properties" : {
+            "id" : "ProphecyFileSystem"
+          },
+          "type" : "connector"
+        },
+        "format" : {
+          "kind" : "csv",
+          "category" : "file",
+          "properties" : {
+            "masterSchemaFilePath" : null,
+            "allowLazyQuotes" : false,
+            "appendRecordIdColumn" : null,
+            "skipTopRows" : null,
+            "allowEmptyColumnNames" : true,
+            "description" : null,
+            "separator" : ",",
+            "inferenceDataSamplingLimit" : null,
+            "nullValue" : "",
+            "enableSchemaMerging" : false,
+            "encoding" : "UTF-8",
+            "enforceSchema" : null,
+            "schema" : {
+              "providerType" : "Arrow",
+              "fields" : [ {
+                "name" : "customer_id",
+                "dataType" : {
+                  "type" : "utf8"
+                }
+              }, {
+                "name" : "country",
+                "dataType" : {
+                  "type" : "utf8"
+                }
+              }, {
+                "name" : "customer_segment",
+                "dataType" : {
+                  "type" : "utf8"
+                }
+              }, {
+                "name" : "account_status",
+                "dataType" : {
+                  "type" : "utf8"
+                }
+              }, {
+                "name" : "lifetime_orders",
+                "dataType" : {
+                  "type" : "int64"
+                }
+              }, {
+                "name" : "lifetime_value",
+                "dataType" : {
+                  "type" : "float64"
+                }
+              } ]
+            },
+            "comment" : null,
+            "allowReadingIncompleteRows" : false,
+            "header" : true,
+            "recordIdColumnName" : null,
+            "defaultColumnPrefix" : null
+          }
+        },
+        "properties" : {
+          "fileOperationProperties" : {
+            "includeFileNameColumn" : false,
+            "includeSheetNameColumn" : true,
+            "fileLoadingType" : "filepath"
+          },
+          "filePath" : "/users/sony@prophecy.io/user-uploads/datagpt_complex_test_bundle/customer_master.csv"
+        }
+      },
+      "ports" : {
+        "inputs" : [ ],
+        "outputs" : [ {
+          "id" : "iubYPIP91P",
+          "slug" : "out0"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    },
+    "lCw7w8h0lS" : {
+      "id" : "lCw7w8h0lS",
+      "component" : "OrchestrationSource",
+      "kind" : "ProphecyFileSystemSource",
+      "metadata" : {
+        "label" : "products_csv",
+        "x" : 420,
+        "y" : 220
+      },
+      "properties" : {
+        "connector" : {
+          "kind" : "ProphecyFileSystem",
+          "properties" : {
+            "id" : "ProphecyFileSystem"
+          },
+          "type" : "connector"
+        },
+        "format" : {
+          "kind" : "csv",
+          "category" : "file",
+          "properties" : {
+            "masterSchemaFilePath" : null,
+            "allowLazyQuotes" : false,
+            "appendRecordIdColumn" : null,
+            "skipTopRows" : null,
+            "allowEmptyColumnNames" : true,
+            "description" : null,
+            "separator" : ",",
+            "inferenceDataSamplingLimit" : null,
+            "nullValue" : "",
+            "enableSchemaMerging" : false,
+            "encoding" : "UTF-8",
+            "enforceSchema" : null,
+            "schema" : {
+              "providerType" : "Arrow",
+              "fields" : [ {
+                "name" : "product_id",
+                "dataType" : {
+                  "type" : "utf8"
+                }
+              }, {
+                "name" : "product_name",
+                "dataType" : {
+                  "type" : "utf8"
+                }
+              }, {
+                "name" : "category",
+                "dataType" : {
+                  "type" : "utf8"
+                }
+              }, {
+                "name" : "segment",
+                "dataType" : {
+                  "type" : "utf8"
+                }
+              }, {
+                "name" : "supplier_id",
+                "dataType" : {
+                  "type" : "utf8"
+                }
+              }, {
+                "name" : "list_price",
+                "dataType" : {
+                  "type" : "float64"
+                }
+              }, {
+                "name" : "cost",
+                "dataType" : {
+                  "type" : "float64"
+                }
+              } ]
+            },
+            "comment" : null,
+            "allowReadingIncompleteRows" : false,
+            "header" : true,
+            "recordIdColumnName" : null,
+            "defaultColumnPrefix" : null
+          }
+        },
+        "properties" : {
+          "fileOperationProperties" : {
+            "includeFileNameColumn" : false,
+            "includeSheetNameColumn" : true,
+            "fileLoadingType" : "filepath"
+          },
+          "filePath" : "/users/sony@prophecy.io/user-uploads/datagpt_complex_test_bundle/product_master.csv"
+        }
+      },
+      "ports" : {
+        "inputs" : [ ],
+        "outputs" : [ {
+          "id" : "O5Jo5Ok395",
+          "slug" : "out0"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    },
+    "oe_map_dedup##rROECH60" : {
+      "id" : "oe_map_dedup##rROECH60",
+      "component" : "Deduplicate",
+      "metadata" : {
+        "label" : "oe_map_dedup",
+        "x" : 420,
+        "y" : 420,
+        "phase" : 0
+      },
+      "properties" : {
+        "dedupColumns" : [ ],
+        "dedupType" : "distinct",
+        "columnsSelector" : [ ],
+        "orders" : [ ],
+        "useOrderBy" : false
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "aZUjxHMa",
+          "slug" : "order_customer_map_csv"
+        } ],
+        "outputs" : [ {
+          "id" : "rLkARTLJ",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    },
+    "oe_orders_joined##rrxY1nUa" : {
+      "id" : "oe_orders_joined##rrxY1nUa",
+      "component" : "Join",
+      "metadata" : {
+        "label" : "oe_orders_joined",
+        "x" : 680,
+        "y" : 300,
+        "phase" : 0
+      },
+      "properties" : {
+        "conditions" : [ {
+          "alias" : "p",
+          "expression" : {
+            "expression" : "o.product_id = p.product_id"
+          },
+          "joinType" : "LEFT"
+        }, {
+          "alias" : "m",
+          "expression" : {
+            "expression" : "o.order_id = m.order_id"
+          },
+          "joinType" : "LEFT"
+        }, {
+          "alias" : "c",
+          "expression" : {
+            "expression" : "m.customer_id = c.customer_id"
+          },
+          "joinType" : "LEFT"
+        } ],
+        "expressions" : [ {
+          "expression" : {
+            "expression" : "o.order_id"
+          },
+          "_row_id" : "1835148111"
+        }, {
+          "expression" : {
+            "expression" : "CAST(o.order_date AS DATE)"
+          },
+          "alias" : "order_date",
+          "_row_id" : "1359790069"
+        }, {
+          "expression" : {
+            "expression" : "DATE_FORMAT(CAST(o.order_date AS DATE), 'yyyy-MM')"
+          },
+          "alias" : "order_month",
+          "_row_id" : "2018170324"
+        }, {
+          "expression" : {
+            "expression" : "o.country"
+          },
+          "_row_id" : "1123994830"
+        }, {
+          "expression" : {
+            "expression" : "o.channel"
+          },
+          "_row_id" : "1172328931"
+        }, {
+          "expression" : {
+            "expression" : "o.status"
+          },
+          "_row_id" : "825338835"
+        }, {
+          "expression" : {
+            "expression" : "o.currency"
+          },
+          "_row_id" : "1526377426"
+        }, {
+          "expression" : {
+            "expression" : "o.product_id"
+          },
+          "_row_id" : "1635738778"
+        }, {
+          "expression" : {
+            "expression" : "p.product_name"
+          },
+          "_row_id" : "1084362919"
+        }, {
+          "expression" : {
+            "expression" : "p.category"
+          },
+          "_row_id" : "649175431"
+        }, {
+          "expression" : {
+            "expression" : "p.segment"
+          },
+          "alias" : "product_segment",
+          "_row_id" : "94746005"
+        }, {
+          "expression" : {
+            "expression" : "p.supplier_id"
+          },
+          "_row_id" : "1097514804"
+        }, {
+          "expression" : {
+            "expression" : "m.customer_id"
+          },
+          "_row_id" : "661045753"
+        }, {
+          "expression" : {
+            "expression" : "c.customer_segment"
+          },
+          "_row_id" : "1336313407"
+        }, {
+          "expression" : {
+            "expression" : "c.account_status"
+          },
+          "_row_id" : "63437746"
+        }, {
+          "expression" : {
+            "expression" : "o.quantity"
+          },
+          "_row_id" : "234807598"
+        }, {
+          "expression" : {
+            "expression" : "o.unit_price"
+          },
+          "_row_id" : "1987825120"
+        }, {
+          "expression" : {
+            "expression" : "p.cost"
+          },
+          "alias" : "unit_cost",
+          "_row_id" : "1922740847"
+        }, {
+          "expression" : {
+            "expression" : "o.discount_pct"
+          },
+          "alias" : "discount_pct_raw",
+          "_row_id" : "432755970"
+        }, {
+          "expression" : {
+            "expression" : "COALESCE(o.discount_pct, 0.0)"
+          },
+          "alias" : "discount_pct",
+          "_row_id" : "16199043"
+        }, {
+          "expression" : {
+            "expression" : "o.source_row_count"
+          },
+          "_row_id" : "1569037961"
+        }, {
+          "expression" : {
+            "expression" : "p.product_id IS NOT NULL"
+          },
+          "alias" : "is_product_matched",
+          "_row_id" : "1023558654"
+        }, {
+          "expression" : {
+            "expression" : "m.customer_id IS NOT NULL"
+          },
+          "alias" : "is_order_mapped",
+          "_row_id" : "32525690"
+        }, {
+          "expression" : {
+            "expression" : "c.customer_id IS NOT NULL"
+          },
+          "alias" : "is_customer_matched",
+          "_row_id" : "1446443694"
+        } ],
+        "activeTab" : "conditions",
+        "columnsSelector" : [ ],
+        "headAlias" : "o"
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "nT5h9y1s",
+          "slug" : "o"
+        }, {
+          "id" : "TdxyTpqm",
+          "slug" : "p"
+        }, {
+          "id" : "HGLnLvO8",
+          "slug" : "m"
+        }, {
+          "id" : "zVnUDsWF",
+          "slug" : "c"
+        } ],
+        "outputs" : [ {
+          "id" : "DiJEwTto",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    }
+  },
+  "connections" : [ {
+    "id" : "6b08bb28450b425b17a8",
+    "source" : "ta_actuals_by_co##beC0VEZg",
+    "sourcePort" : "xBuTdm4V",
+    "target" : "ta_targets_vs_ac##Z2UCKNng",
+    "targetPort" : "puk8nT3P",
+    "isWireless" : false
+  }, {
+    "id" : "1755686197d716cb5f51",
+    "source" : "ta_targets_vs_ac##Z2UCKNng",
+    "sourcePort" : "b28uGM8g",
+    "target" : "target_attainmen##P2oC9p0b",
+    "targetPort" : "MnZSlOOb",
+    "isWireless" : false
+  }, {
+    "id" : "927166d1d3cfaa28b638",
+    "source" : "oJMjhCreUX",
+    "sourcePort" : "jy3JohEjYP",
+    "target" : "ta_targets_vs_ac##Z2UCKNng",
+    "targetPort" : "O0DGWDim"
+  }, {
+    "id" : "1ee6086b48d1694492a5",
+    "source" : "ca_events_flat##uVbGz7nY",
+    "sourcePort" : "BnyHWaGE",
+    "target" : "ca_events_by_cus##DZl8Ed6p",
+    "targetPort" : "SXMlxWMh",
+    "isWireless" : false
+  }, {
+    "id" : "bceae79f15f157aedef5",
+    "source" : "ca_orders_with_c##n7hPvASk",
+    "sourcePort" : "mWFGWk81",
+    "target" : "ca_orders_by_cus##kVDZbNm6",
+    "targetPort" : "ELrKcslr",
+    "isWireless" : false
+  }, {
+    "id" : "c52aa454bb1c9de70f4d",
+    "source" : "ca_orders_by_cus##kVDZbNm6",
+    "sourcePort" : "zRu1a5Fo",
+    "target" : "customer_activit##V4Z2cfj5",
+    "targetPort" : "rfK4mkbd",
+    "isWireless" : false
+  }, {
+    "id" : "81855071acd08067e2ab",
+    "source" : "ca_events_by_cus##DZl8Ed6p",
+    "sourcePort" : "BNmUuvWo",
+    "target" : "customer_activit##V4Z2cfj5",
+    "targetPort" : "zGXXErYC",
+    "isWireless" : false
+  }, {
+    "id" : "a63e5e0783a9e007ee7e",
+    "source" : "rKjsrK9w2t",
+    "sourcePort" : "1x0k8I8XtL",
+    "target" : "ca_events_flat##uVbGz7nY",
+    "targetPort" : "rH9st0UH"
+  }, {
+    "id" : "756fa7f63265277b9e57",
+    "source" : "oe_orders_dup_co##xCadDQYm",
+    "sourcePort" : "rLzx0SOj",
+    "target" : "oe_orders_dedup##ZVaGzWTc",
+    "targetPort" : "NWIUMehN",
+    "isWireless" : false
+  }, {
+    "id" : "8a25c5c37599669594ac",
+    "source" : "oe_orders_dedup##ZVaGzWTc",
+    "sourcePort" : "uTMPoHhb",
+    "target" : "oe_orders_joined##rrxY1nUa",
+    "targetPort" : "nT5h9y1s",
+    "isWireless" : false
+  }, {
+    "id" : "b3d15c8bbad2a1e7881a",
+    "source" : "oe_map_dedup##rROECH60",
+    "sourcePort" : "rLkARTLJ",
+    "target" : "oe_orders_joined##rrxY1nUa",
+    "targetPort" : "HGLnLvO8",
+    "isWireless" : false
+  }, {
+    "id" : "b138f3c0b93b98870d1b",
+    "source" : "oe_orders_joined##rrxY1nUa",
+    "sourcePort" : "DiJEwTto",
+    "target" : "orders_enriched##lpqTbfLZ",
+    "targetPort" : "FuWIvHHQ",
+    "isWireless" : false
+  }, {
+    "id" : "903a0cc6d75980d140df",
+    "source" : "rmEIVDiTSh",
+    "sourcePort" : "jY44uinsg4",
+    "target" : "oe_orders_dup_co##xCadDQYm",
+    "targetPort" : "n1mcJQBV"
+  }, {
+    "id" : "2418ebf2d63fa12ad768",
+    "source" : "JW3o1L4wnD",
+    "sourcePort" : "pcAJoHrJtZ",
+    "target" : "oe_map_dedup##rROECH60",
+    "targetPort" : "aZUjxHMa"
+  }, {
+    "id" : "842b4c0ae8c1a05f78f7",
+    "source" : "lCw7w8h0lS",
+    "sourcePort" : "O5Jo5Ok395",
+    "target" : "oe_orders_joined##rrxY1nUa",
+    "targetPort" : "TdxyTpqm"
+  }, {
+    "id" : "ad453188cf232f47ee2b",
+    "source" : "vb9lkry3vA",
+    "sourcePort" : "iubYPIP91P",
+    "target" : "oe_orders_joined##rrxY1nUa",
+    "targetPort" : "zVnUDsWF"
+  }, {
+    "id" : "223852058cbc1311f31a",
+    "source" : "orders_enriched##lpqTbfLZ",
+    "sourcePort" : "QDWvwLEI",
+    "target" : "ta_actuals_by_co##beC0VEZg",
+    "targetPort" : "rpmCaaxu"
+  }, {
+    "id" : "8cafb5d88a2bfbbf640e",
+    "source" : "orders_enriched##lpqTbfLZ",
+    "sourcePort" : "QDWvwLEI",
+    "target" : "ca_orders_with_c##n7hPvASk",
+    "targetPort" : "yRliUor5"
+  } ],
+  "component" : "Pipeline"
+}

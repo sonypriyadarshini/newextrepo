@@ -1,0 +1,23 @@
+providerType: "Arrow"
+fields:
+- name: "product_id"
+  dataType:
+    type: "utf8"
+- name: "product_name"
+  dataType:
+    type: "utf8"
+- name: "category"
+  dataType:
+    type: "utf8"
+- name: "segment"
+  dataType:
+    type: "utf8"
+- name: "supplier_id"
+  dataType:
+    type: "utf8"
+- name: "list_price"
+  dataType:
+    type: "float64"
+- name: "cost"
+  dataType:
+    type: "float64"
