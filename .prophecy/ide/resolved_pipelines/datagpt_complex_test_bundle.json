@@ -10,6 +10,22 @@
         "fields" : [ ]
       }
     },
+    "schedules" : [ {
+      "name" : "daily_0200_utc",
+      "scheduleType" : "cron",
+      "cron" : "0 0 2 * * ? *",
+      "timeZone" : "UTC",
+      "emailOnSuccess" : false,
+      "emailOnFailure" : false,
+      "emailOnStart" : false,
+      "emails" : [ ],
+      "enabled" : true,
+      "runGenericDataTests" : false,
+      "triggers" : { },
+      "pipelineParameterSet" : "default",
+      "versionMode" : "latest",
+      "concurrencyPolicy" : "queue"
+    } ],
     "isTranspiledPipeline" : false,
     "processesVsModelFiles" : {
       "orders_enriched##lpqTbfLZ" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__orders_enriched.sql",

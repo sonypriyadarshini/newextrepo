@@ -1,6 +1,13 @@
 from prophecy_pipeline_sdk.graph import *
 from prophecy_pipeline_sdk.properties import *
-args = PipelineArgs(label = "datagpt_complex_test_bundle", version = 1, auto_layout = False)
+Schedules = [Schedule(
+               Name = "daily_0200_utc",
+               versionMode = "latest",
+               cron = "0 0 2 * * ? *",
+               timezone = "UTC",
+               concurrencyPolicy = "queue"
+             )]
+args = PipelineArgs(label = "datagpt_complex_test_bundle", version = 1, auto_layout = False, schedules = Schedules)
 
 with Pipeline(args) as pipeline:
     customer_events_json = Process(
