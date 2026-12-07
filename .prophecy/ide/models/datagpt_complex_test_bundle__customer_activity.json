@@ -87,48 +87,48 @@
           "expression" : {
             "expression" : "event_id"
           },
-          "_row_id" : "707545512"
+          "_row_id" : "1771885424"
         }, {
           "expression" : {
             "expression" : "customer.id"
           },
           "alias" : "customer_id",
-          "_row_id" : "1097890959"
+          "_row_id" : "601065497"
         }, {
           "expression" : {
             "expression" : "customer.country"
           },
           "alias" : "event_country",
-          "_row_id" : "1332560782"
+          "_row_id" : "1876508540"
         }, {
           "expression" : {
             "expression" : "event_type"
           },
-          "_row_id" : "804729420"
+          "_row_id" : "1845664375"
         }, {
           "expression" : {
             "expression" : "metadata.channel"
           },
           "alias" : "event_channel",
-          "_row_id" : "563578182"
+          "_row_id" : "341701661"
         }, {
           "expression" : {
             "expression" : "metadata.device"
           },
           "alias" : "event_device",
-          "_row_id" : "977457297"
+          "_row_id" : "983543690"
         }, {
           "expression" : {
             "expression" : "metadata.attributes.campaign"
           },
           "alias" : "campaign",
-          "_row_id" : "167825067"
+          "_row_id" : "1851623365"
         }, {
           "expression" : {
             "expression" : "metadata.attributes.score"
           },
           "alias" : "engagement_score",
-          "_row_id" : "795456530"
+          "_row_id" : "1941742606"
         } ]
       },
       "ports" : {
@@ -196,92 +196,92 @@
             "expression" : "COALESCE(o.customer_id, e.customer_id)"
           },
           "alias" : "customer_id",
-          "_row_id" : "242416626"
+          "_row_id" : "389098580"
         }, {
           "expression" : {
             "expression" : "o.customer_segment"
           },
-          "_row_id" : "1306677305"
+          "_row_id" : "1483804888"
         }, {
           "expression" : {
             "expression" : "o.account_status"
           },
-          "_row_id" : "204568588"
+          "_row_id" : "1594950571"
         }, {
           "expression" : {
             "expression" : "o.is_in_customer_master"
           },
-          "_row_id" : "1974010793"
+          "_row_id" : "1850477757"
         }, {
           "expression" : {
             "expression" : "COALESCE(o.total_orders, 0)"
           },
           "alias" : "total_orders",
-          "_row_id" : "197202769"
+          "_row_id" : "723537514"
         }, {
           "expression" : {
             "expression" : "COALESCE(o.completed_orders, 0)"
           },
           "alias" : "completed_orders",
-          "_row_id" : "2015820341"
+          "_row_id" : "1779579878"
         }, {
           "expression" : {
             "expression" : "COALESCE(o.completed_net_sales, 0)"
           },
           "alias" : "completed_net_sales",
-          "_row_id" : "71641169"
+          "_row_id" : "1078056129"
         }, {
           "expression" : {
             "expression" : "o.last_order_date"
           },
-          "_row_id" : "502487256"
+          "_row_id" : "89013282"
         }, {
           "expression" : {
             "expression" : "COALESCE(e.total_events, 0)"
           },
           "alias" : "total_events",
-          "_row_id" : "145679609"
+          "_row_id" : "1559933367"
         }, {
           "expression" : {
             "expression" : "COALESCE(e.purchase_events, 0)"
           },
           "alias" : "purchase_events",
-          "_row_id" : "1287285866"
+          "_row_id" : "1553434771"
         }, {
           "expression" : {
             "expression" : "COALESCE(e.login_events, 0)"
           },
           "alias" : "login_events",
-          "_row_id" : "1940989308"
+          "_row_id" : "1767929861"
         }, {
           "expression" : {
             "expression" : "COALESCE(e.support_events, 0)"
           },
           "alias" : "support_events",
-          "_row_id" : "688588939"
+          "_row_id" : "1966438394"
         }, {
           "expression" : {
             "expression" : "COALESCE(e.refund_events, 0)"
           },
           "alias" : "refund_events",
-          "_row_id" : "1743175370"
+          "_row_id" : "293299446"
         }, {
           "expression" : {
             "expression" : "e.avg_engagement_score"
           },
-          "_row_id" : "239766836"
+          "_row_id" : "1538773444"
         }, {
           "expression" : {
             "expression" : "COALESCE(e.distinct_campaigns, 0)"
           },
           "alias" : "distinct_campaigns",
-          "_row_id" : "576769116"
+          "_row_id" : "1593699742"
         }, {
           "expression" : {
             "expression" : "CASE\n  WHEN o.customer_id IS NULL\n    THEN 'Events only'\n  WHEN e.customer_id IS NULL\n    THEN 'Orders only'\n  ELSE 'Orders and events'\nEND"
           },
           "alias" : "activity_coverage",
-          "_row_id" : "1906000012"
+          "_row_id" : "461427561"
         } ],
         "activeTab" : "conditions",
         "columnsSelector" : [ ],
@@ -317,49 +317,49 @@
           "expression" : {
             "expression" : "customer_id"
           },
-          "_row_id" : "1842695904"
+          "_row_id" : "1165451608"
         }, {
           "expression" : {
             "expression" : "MAX(customer_segment)"
           },
           "alias" : "customer_segment",
-          "_row_id" : "2035367760"
+          "_row_id" : "87212098"
         }, {
           "expression" : {
             "expression" : "MAX(account_status)"
           },
           "alias" : "account_status",
-          "_row_id" : "962970735"
+          "_row_id" : "68150027"
         }, {
           "expression" : {
             "expression" : "MAX(CASE\n  WHEN is_customer_matched\n    THEN 1\n  ELSE 0\nEND) = 1"
           },
           "alias" : "is_in_customer_master",
-          "_row_id" : "1982317570"
+          "_row_id" : "1291231344"
         }, {
           "expression" : {
             "expression" : "COUNT(*)"
           },
           "alias" : "total_orders",
-          "_row_id" : "1959623966"
+          "_row_id" : "703811586"
         }, {
           "expression" : {
             "expression" : "SUM(CASE\n  WHEN is_revenue_recognized\n    THEN 1\n  ELSE 0\nEND)"
           },
           "alias" : "completed_orders",
-          "_row_id" : "1349334673"
+          "_row_id" : "1996424361"
         }, {
           "expression" : {
             "expression" : "ROUND(SUM(CASE\n  WHEN is_revenue_recognized\n    THEN net_amount\n  ELSE 0\nEND), 2)"
           },
           "alias" : "completed_net_sales",
-          "_row_id" : "276301419"
+          "_row_id" : "1639579217"
         }, {
           "expression" : {
             "expression" : "MAX(order_date)"
           },
           "alias" : "last_order_date",
-          "_row_id" : "1531190831"
+          "_row_id" : "1348761807"
         } ],
         "allowSelection" : true,
         "condition" : {
@@ -371,7 +371,7 @@
           "expression" : {
             "expression" : "customer_id"
           },
-          "_row_id" : "1533711782"
+          "_row_id" : "528468763"
         } ]
       },
       "ports" : {
@@ -401,49 +401,49 @@
           "expression" : {
             "expression" : "customer_id"
           },
-          "_row_id" : "1174749374"
+          "_row_id" : "1885435325"
         }, {
           "expression" : {
             "expression" : "COUNT(*)"
           },
           "alias" : "total_events",
-          "_row_id" : "1641236236"
+          "_row_id" : "1346429553"
         }, {
           "expression" : {
             "expression" : "SUM(CASE\n  WHEN event_type = 'purchase'\n    THEN 1\n  ELSE 0\nEND)"
           },
           "alias" : "purchase_events",
-          "_row_id" : "1542246760"
+          "_row_id" : "1963977861"
         }, {
           "expression" : {
             "expression" : "SUM(CASE\n  WHEN event_type = 'login'\n    THEN 1\n  ELSE 0\nEND)"
           },
           "alias" : "login_events",
-          "_row_id" : "1272627529"
+          "_row_id" : "606130776"
         }, {
           "expression" : {
             "expression" : "SUM(CASE\n  WHEN event_type = 'support'\n    THEN 1\n  ELSE 0\nEND)"
           },
           "alias" : "support_events",
-          "_row_id" : "583407690"
+          "_row_id" : "745821872"
         }, {
           "expression" : {
             "expression" : "SUM(CASE\n  WHEN event_type = 'refund'\n    THEN 1\n  ELSE 0\nEND)"
           },
           "alias" : "refund_events",
-          "_row_id" : "245832611"
+          "_row_id" : "440344455"
         }, {
           "expression" : {
             "expression" : "ROUND(AVG(engagement_score), 3)"
           },
           "alias" : "avg_engagement_score",
-          "_row_id" : "341247167"
+          "_row_id" : "2006465264"
         }, {
           "expression" : {
             "expression" : "COUNT(DISTINCT campaign)"
           },
           "alias" : "distinct_campaigns",
-          "_row_id" : "2144536417"
+          "_row_id" : "1518950184"
         } ],
         "allowSelection" : true,
         "condition" : {
@@ -455,7 +455,7 @@
           "expression" : {
             "expression" : "customer_id"
           },
-          "_row_id" : "6132975"
+          "_row_id" : "1264911225"
         } ]
       },
       "ports" : {
