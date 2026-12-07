@@ -10,7 +10,31 @@
         "fields" : [ ]
       }
     },
-    "isTranspiledPipeline" : false
+    "isTranspiledPipeline" : false,
+    "processesVsModelFiles" : {
+      "orders_enriched##lpqTbfLZ" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__orders_enriched.sql",
+      "ta_targets_vs_ac##Z2UCKNng" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__target_attainment.sql",
+      "monthly_targets_csv_jy3JohEjYP" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__target_attainment.sql",
+      "ta_actuals_by_co##beC0VEZg" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__target_attainment.sql",
+      "customers_csv_iubYPIP91P" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__orders_enriched.sql",
+      "orders_enriched_QDWvwLEI" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__target_attainment.sql",
+      "customer_events_json_1x0k8I8XtL" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__customer_activity.sql",
+      "order_customer_map_csv_pcAJoHrJtZ" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__orders_enriched.sql",
+      "oe_orders_dup_co##xCadDQYm" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__orders_enriched.sql",
+      "ca_events_flat##uVbGz7nY" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__customer_activity.sql",
+      "orders_csv_jY44uinsg4" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__orders_enriched.sql",
+      "oe_orders_dedup##ZVaGzWTc" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__orders_enriched.sql",
+      "customer_activity_hxAxHoim" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__customer_activity.sql",
+      "products_csv_O5Jo5Ok395" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__orders_enriched.sql",
+      "customer_activit##V4Z2cfj5" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__customer_activity.sql",
+      "ca_orders_by_cus##kVDZbNm6" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__customer_activity.sql",
+      "target_attainment_kl9h4EBU" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__target_attainment.sql",
+      "target_attainmen##P2oC9p0b" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__target_attainment.sql",
+      "ca_events_by_cus##DZl8Ed6p" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__customer_activity.sql",
+      "ca_orders_with_c##n7hPvASk" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__customer_activity.sql",
+      "oe_map_dedup##rROECH60" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__orders_enriched.sql",
+      "oe_orders_joined##rrxY1nUa" : "models/datagpt_complex_test_bundle/datagpt_complex_test_bundle__orders_enriched.sql"
+    }
   },
   "processes" : {
     "rmEIVDiTSh" : {

@@ -164,154 +164,154 @@
           "expression" : {
             "expression" : "order_id"
           },
-          "_row_id" : "434423846"
+          "_row_id" : "1744782001"
         }, {
           "expression" : {
             "expression" : "order_date"
           },
-          "_row_id" : "172721171"
+          "_row_id" : "938927079"
         }, {
           "expression" : {
             "expression" : "order_month"
           },
-          "_row_id" : "1523603724"
+          "_row_id" : "790334341"
         }, {
           "expression" : {
             "expression" : "country"
           },
-          "_row_id" : "1548123851"
+          "_row_id" : "1087304999"
         }, {
           "expression" : {
             "expression" : "channel"
           },
-          "_row_id" : "656994473"
+          "_row_id" : "1160894048"
         }, {
           "expression" : {
             "expression" : "status"
           },
-          "_row_id" : "1558075422"
+          "_row_id" : "1136508179"
         }, {
           "expression" : {
             "expression" : "currency"
           },
-          "_row_id" : "1397436415"
+          "_row_id" : "946383223"
         }, {
           "expression" : {
             "expression" : "product_id"
           },
-          "_row_id" : "349021600"
+          "_row_id" : "765794226"
         }, {
           "expression" : {
             "expression" : "product_name"
           },
-          "_row_id" : "558734982"
+          "_row_id" : "2040752205"
         }, {
           "expression" : {
             "expression" : "category"
           },
-          "_row_id" : "311653546"
+          "_row_id" : "498562646"
         }, {
           "expression" : {
             "expression" : "product_segment"
           },
-          "_row_id" : "723800964"
+          "_row_id" : "270991689"
         }, {
           "expression" : {
             "expression" : "supplier_id"
           },
-          "_row_id" : "1930018144"
+          "_row_id" : "224417018"
         }, {
           "expression" : {
             "expression" : "customer_id"
           },
-          "_row_id" : "632087162"
+          "_row_id" : "1466915915"
         }, {
           "expression" : {
             "expression" : "customer_segment"
           },
-          "_row_id" : "1774185053"
+          "_row_id" : "318926230"
         }, {
           "expression" : {
             "expression" : "account_status"
           },
-          "_row_id" : "20180557"
+          "_row_id" : "707417293"
         }, {
           "expression" : {
             "expression" : "quantity"
           },
-          "_row_id" : "603680538"
+          "_row_id" : "418573005"
         }, {
           "expression" : {
             "expression" : "unit_price"
           },
-          "_row_id" : "535396427"
+          "_row_id" : "1916431912"
         }, {
           "expression" : {
             "expression" : "unit_cost"
           },
-          "_row_id" : "2012011975"
+          "_row_id" : "1554429505"
         }, {
           "expression" : {
             "expression" : "discount_pct"
           },
-          "_row_id" : "1789948929"
+          "_row_id" : "716409357"
         }, {
           "expression" : {
             "expression" : "ROUND(quantity * unit_price, 2)"
           },
           "alias" : "gross_amount",
-          "_row_id" : "1728593489"
+          "_row_id" : "1774592256"
         }, {
           "expression" : {
             "expression" : "ROUND(quantity * unit_price * (1 - discount_pct), 2)"
           },
           "alias" : "net_amount",
-          "_row_id" : "422984827"
+          "_row_id" : "1136454011"
         }, {
           "expression" : {
             "expression" : "ROUND(quantity * unit_price * (1 - discount_pct) - quantity * unit_cost, 2)"
           },
           "alias" : "gross_margin",
-          "_row_id" : "2131453391"
+          "_row_id" : "281289522"
         }, {
           "expression" : {
             "expression" : "status = 'Completed'"
           },
           "alias" : "is_revenue_recognized",
-          "_row_id" : "569585735"
+          "_row_id" : "201206408"
         }, {
           "expression" : {
             "expression" : "discount_pct_raw IS NULL"
           },
           "alias" : "is_discount_missing",
-          "_row_id" : "57031237"
+          "_row_id" : "1612423904"
         }, {
           "expression" : {
             "expression" : "source_row_count > 1"
           },
           "alias" : "is_duplicate_in_source",
-          "_row_id" : "1028592375"
+          "_row_id" : "754451871"
         }, {
           "expression" : {
             "expression" : "source_row_count - 1"
           },
           "alias" : "duplicate_rows_removed",
-          "_row_id" : "567899045"
+          "_row_id" : "1365148908"
         }, {
           "expression" : {
             "expression" : "is_product_matched"
           },
-          "_row_id" : "1186169895"
+          "_row_id" : "978225934"
         }, {
           "expression" : {
             "expression" : "is_order_mapped"
           },
-          "_row_id" : "390192042"
+          "_row_id" : "1000460983"
         }, {
           "expression" : {
             "expression" : "is_customer_matched"
           },
-          "_row_id" : "587238923"
+          "_row_id" : "855504976"
         } ]
       },
       "ports" : {
@@ -348,66 +348,66 @@
             "expression" : "COALESCE(t.country, a.country)"
           },
           "alias" : "country",
-          "_row_id" : "243519681"
+          "_row_id" : "353712992"
         }, {
           "expression" : {
             "expression" : "COALESCE(t.month, a.order_month)"
           },
           "alias" : "month",
-          "_row_id" : "918077036"
+          "_row_id" : "388518078"
         }, {
           "expression" : {
             "expression" : "t.sales_target"
           },
-          "_row_id" : "303876944"
+          "_row_id" : "1212229401"
         }, {
           "expression" : {
             "expression" : "COALESCE(a.total_orders, 0)"
           },
           "alias" : "total_orders",
-          "_row_id" : "1618660527"
+          "_row_id" : "1162010135"
         }, {
           "expression" : {
             "expression" : "COALESCE(a.completed_orders, 0)"
           },
           "alias" : "completed_orders",
-          "_row_id" : "96230127"
+          "_row_id" : "1994225970"
         }, {
           "expression" : {
             "expression" : "ROUND(COALESCE(a.completed_net_sales, 0), 2)"
           },
           "alias" : "completed_net_sales",
-          "_row_id" : "479951180"
+          "_row_id" : "1827010252"
         }, {
           "expression" : {
             "expression" : "ROUND(COALESCE(a.completed_gross_margin, 0), 2)"
           },
           "alias" : "completed_gross_margin",
-          "_row_id" : "201446965"
+          "_row_id" : "894366564"
         }, {
           "expression" : {
             "expression" : "ROUND(COALESCE(a.refunded_net_amount, 0), 2)"
           },
           "alias" : "refunded_net_amount",
-          "_row_id" : "2078078050"
+          "_row_id" : "1180980008"
         }, {
           "expression" : {
             "expression" : "ROUND(COALESCE(a.completed_net_sales, 0) - t.sales_target, 2)"
           },
           "alias" : "variance_to_target",
-          "_row_id" : "38183491"
+          "_row_id" : "1807612013"
         }, {
           "expression" : {
             "expression" : "ROUND(COALESCE(a.completed_net_sales, 0) / NULLIF(t.sales_target, 0) * 100, 1)"
           },
           "alias" : "target_attainment_pct",
-          "_row_id" : "1524915032"
+          "_row_id" : "676828106"
         }, {
           "expression" : {
             "expression" : "CASE\n  WHEN t.country IS NULL\n    THEN 'Actuals without target'\n  WHEN a.country IS NULL\n    THEN 'Target without actuals'\n  ELSE 'Matched'\nEND"
           },
           "alias" : "match_status",
-          "_row_id" : "767729119"
+          "_row_id" : "408235570"
         } ],
         "activeTab" : "conditions",
         "columnsSelector" : [ ],
@@ -442,42 +442,42 @@
           "expression" : {
             "expression" : "country"
           },
-          "_row_id" : "1733772195"
+          "_row_id" : "1786510705"
         }, {
           "expression" : {
             "expression" : "order_month"
           },
-          "_row_id" : "1264228546"
+          "_row_id" : "1166977646"
         }, {
           "expression" : {
             "expression" : "COUNT(*)"
           },
           "alias" : "total_orders",
-          "_row_id" : "1792576585"
+          "_row_id" : "1014293236"
         }, {
           "expression" : {
             "expression" : "SUM(CASE\n  WHEN is_revenue_recognized\n    THEN 1\n  ELSE 0\nEND)"
           },
           "alias" : "completed_orders",
-          "_row_id" : "389879597"
+          "_row_id" : "529160413"
         }, {
           "expression" : {
             "expression" : "SUM(CASE\n  WHEN is_revenue_recognized\n    THEN net_amount\n  ELSE 0\nEND)"
           },
           "alias" : "completed_net_sales",
-          "_row_id" : "1731767902"
+          "_row_id" : "1692135678"
         }, {
           "expression" : {
             "expression" : "SUM(CASE\n  WHEN is_revenue_recognized\n    THEN gross_margin\n  ELSE 0\nEND)"
           },
           "alias" : "completed_gross_margin",
-          "_row_id" : "44378902"
+          "_row_id" : "885108201"
         }, {
           "expression" : {
             "expression" : "SUM(CASE\n  WHEN status = 'Refunded'\n    THEN net_amount\n  ELSE 0\nEND)"
           },
           "alias" : "refunded_net_amount",
-          "_row_id" : "936065892"
+          "_row_id" : "1627791967"
         } ],
         "allowSelection" : true,
         "condition" : {
@@ -489,12 +489,12 @@
           "expression" : {
             "expression" : "country"
           },
-          "_row_id" : "355413002"
+          "_row_id" : "1525133847"
         }, {
           "expression" : {
             "expression" : "order_month"
           },
-          "_row_id" : "266673545"
+          "_row_id" : "1005427817"
         } ]
       },
       "ports" : {
@@ -707,7 +707,7 @@
             "expression" : "COUNT(*)"
           },
           "alias" : "source_row_count",
-          "_row_id" : "914085662"
+          "_row_id" : "134487835"
         } ],
         "activeTab" : "partitionTab",
         "columnsSelector" : [ ],
@@ -715,7 +715,7 @@
           "expression" : {
             "expression" : "order_id"
           },
-          "_row_id" : "1803406514"
+          "_row_id" : "455745090"
         } ],
         "ordersBy" : [ ]
       },
@@ -746,48 +746,48 @@
           "expression" : {
             "expression" : "event_id"
           },
-          "_row_id" : "1051255729"
+          "_row_id" : "707545512"
         }, {
           "expression" : {
             "expression" : "customer.id"
           },
           "alias" : "customer_id",
-          "_row_id" : "1269403709"
+          "_row_id" : "1097890959"
         }, {
           "expression" : {
             "expression" : "customer.country"
           },
           "alias" : "event_country",
-          "_row_id" : "1580099144"
+          "_row_id" : "1332560782"
         }, {
           "expression" : {
             "expression" : "event_type"
           },
-          "_row_id" : "322151803"
+          "_row_id" : "804729420"
         }, {
           "expression" : {
             "expression" : "metadata.channel"
           },
           "alias" : "event_channel",
-          "_row_id" : "992960788"
+          "_row_id" : "563578182"
         }, {
           "expression" : {
             "expression" : "metadata.device"
           },
           "alias" : "event_device",
-          "_row_id" : "742654252"
+          "_row_id" : "977457297"
         }, {
           "expression" : {
             "expression" : "metadata.attributes.campaign"
           },
           "alias" : "campaign",
-          "_row_id" : "46518404"
+          "_row_id" : "167825067"
         }, {
           "expression" : {
             "expression" : "metadata.attributes.score"
           },
           "alias" : "engagement_score",
-          "_row_id" : "2069320299"
+          "_row_id" : "795456530"
         } ]
       },
       "ports" : {
@@ -888,7 +888,7 @@
           "expression" : {
             "expression" : "order_id"
           },
-          "_row_id" : "75059965"
+          "_row_id" : "1261613011"
         } ],
         "dedupType" : "first",
         "columnsSelector" : [ ],
@@ -897,7 +897,7 @@
             "expression" : {
               "expression" : "order_date"
             },
-            "_row_id" : "607324293"
+            "_row_id" : "205164207"
           }
         } ],
         "useOrderBy" : true
@@ -936,92 +936,92 @@
             "expression" : "COALESCE(o.customer_id, e.customer_id)"
           },
           "alias" : "customer_id",
-          "_row_id" : "1841249325"
+          "_row_id" : "242416626"
         }, {
           "expression" : {
             "expression" : "o.customer_segment"
           },
-          "_row_id" : "1006026757"
+          "_row_id" : "1306677305"
         }, {
           "expression" : {
             "expression" : "o.account_status"
           },
-          "_row_id" : "621018544"
+          "_row_id" : "204568588"
         }, {
           "expression" : {
             "expression" : "o.is_in_customer_master"
           },
-          "_row_id" : "1630545444"
+          "_row_id" : "1974010793"
         }, {
           "expression" : {
             "expression" : "COALESCE(o.total_orders, 0)"
           },
           "alias" : "total_orders",
-          "_row_id" : "1653492415"
+          "_row_id" : "197202769"
         }, {
           "expression" : {
             "expression" : "COALESCE(o.completed_orders, 0)"
           },
           "alias" : "completed_orders",
-          "_row_id" : "1513293046"
+          "_row_id" : "2015820341"
         }, {
           "expression" : {
             "expression" : "COALESCE(o.completed_net_sales, 0)"
           },
           "alias" : "completed_net_sales",
-          "_row_id" : "1027793271"
+          "_row_id" : "71641169"
         }, {
           "expression" : {
             "expression" : "o.last_order_date"
           },
-          "_row_id" : "331048934"
+          "_row_id" : "502487256"
         }, {
           "expression" : {
             "expression" : "COALESCE(e.total_events, 0)"
           },
           "alias" : "total_events",
-          "_row_id" : "158692047"
+          "_row_id" : "145679609"
         }, {
           "expression" : {
             "expression" : "COALESCE(e.purchase_events, 0)"
           },
           "alias" : "purchase_events",
-          "_row_id" : "1405768075"
+          "_row_id" : "1287285866"
         }, {
           "expression" : {
             "expression" : "COALESCE(e.login_events, 0)"
           },
           "alias" : "login_events",
-          "_row_id" : "745416329"
+          "_row_id" : "1940989308"
         }, {
           "expression" : {
             "expression" : "COALESCE(e.support_events, 0)"
           },
           "alias" : "support_events",
-          "_row_id" : "1995130757"
+          "_row_id" : "688588939"
         }, {
           "expression" : {
             "expression" : "COALESCE(e.refund_events, 0)"
           },
           "alias" : "refund_events",
-          "_row_id" : "100607782"
+          "_row_id" : "1743175370"
         }, {
           "expression" : {
             "expression" : "e.avg_engagement_score"
           },
-          "_row_id" : "1829319877"
+          "_row_id" : "239766836"
         }, {
           "expression" : {
             "expression" : "COALESCE(e.distinct_campaigns, 0)"
           },
           "alias" : "distinct_campaigns",
-          "_row_id" : "1507270892"
+          "_row_id" : "576769116"
         }, {
           "expression" : {
             "expression" : "CASE\n  WHEN o.customer_id IS NULL\n    THEN 'Events only'\n  WHEN e.customer_id IS NULL\n    THEN 'Orders only'\n  ELSE 'Orders and events'\nEND"
           },
           "alias" : "activity_coverage",
-          "_row_id" : "79608345"
+          "_row_id" : "1906000012"
         } ],
         "activeTab" : "conditions",
         "columnsSelector" : [ ],
@@ -1056,49 +1056,49 @@
           "expression" : {
             "expression" : "customer_id"
           },
-          "_row_id" : "883587589"
+          "_row_id" : "1842695904"
         }, {
           "expression" : {
             "expression" : "MAX(customer_segment)"
           },
           "alias" : "customer_segment",
-          "_row_id" : "1205196873"
+          "_row_id" : "2035367760"
         }, {
           "expression" : {
             "expression" : "MAX(account_status)"
           },
           "alias" : "account_status",
-          "_row_id" : "463613894"
+          "_row_id" : "962970735"
         }, {
           "expression" : {
             "expression" : "MAX(CASE\n  WHEN is_customer_matched\n    THEN 1\n  ELSE 0\nEND) = 1"
           },
           "alias" : "is_in_customer_master",
-          "_row_id" : "818083012"
+          "_row_id" : "1982317570"
         }, {
           "expression" : {
             "expression" : "COUNT(*)"
           },
           "alias" : "total_orders",
-          "_row_id" : "1136569613"
+          "_row_id" : "1959623966"
         }, {
           "expression" : {
             "expression" : "SUM(CASE\n  WHEN is_revenue_recognized\n    THEN 1\n  ELSE 0\nEND)"
           },
           "alias" : "completed_orders",
-          "_row_id" : "28047323"
+          "_row_id" : "1349334673"
         }, {
           "expression" : {
             "expression" : "ROUND(SUM(CASE\n  WHEN is_revenue_recognized\n    THEN net_amount\n  ELSE 0\nEND), 2)"
           },
           "alias" : "completed_net_sales",
-          "_row_id" : "870799066"
+          "_row_id" : "276301419"
         }, {
           "expression" : {
             "expression" : "MAX(order_date)"
           },
           "alias" : "last_order_date",
-          "_row_id" : "169311414"
+          "_row_id" : "1531190831"
         } ],
         "allowSelection" : true,
         "condition" : {
@@ -1110,7 +1110,7 @@
           "expression" : {
             "expression" : "customer_id"
           },
-          "_row_id" : "959014432"
+          "_row_id" : "1533711782"
         } ]
       },
       "ports" : {
@@ -1174,49 +1174,49 @@
           "expression" : {
             "expression" : "customer_id"
           },
-          "_row_id" : "272234995"
+          "_row_id" : "1174749374"
         }, {
           "expression" : {
             "expression" : "COUNT(*)"
           },
           "alias" : "total_events",
-          "_row_id" : "602705156"
+          "_row_id" : "1641236236"
         }, {
           "expression" : {
             "expression" : "SUM(CASE\n  WHEN event_type = 'purchase'\n    THEN 1\n  ELSE 0\nEND)"
           },
           "alias" : "purchase_events",
-          "_row_id" : "1499422546"
+          "_row_id" : "1542246760"
         }, {
           "expression" : {
             "expression" : "SUM(CASE\n  WHEN event_type = 'login'\n    THEN 1\n  ELSE 0\nEND)"
           },
           "alias" : "login_events",
-          "_row_id" : "2042407782"
+          "_row_id" : "1272627529"
         }, {
           "expression" : {
             "expression" : "SUM(CASE\n  WHEN event_type = 'support'\n    THEN 1\n  ELSE 0\nEND)"
           },
           "alias" : "support_events",
-          "_row_id" : "1918338266"
+          "_row_id" : "583407690"
         }, {
           "expression" : {
             "expression" : "SUM(CASE\n  WHEN event_type = 'refund'\n    THEN 1\n  ELSE 0\nEND)"
           },
           "alias" : "refund_events",
-          "_row_id" : "155631036"
+          "_row_id" : "245832611"
         }, {
           "expression" : {
             "expression" : "ROUND(AVG(engagement_score), 3)"
           },
           "alias" : "avg_engagement_score",
-          "_row_id" : "1066063735"
+          "_row_id" : "341247167"
         }, {
           "expression" : {
             "expression" : "COUNT(DISTINCT campaign)"
           },
           "alias" : "distinct_campaigns",
-          "_row_id" : "1919978243"
+          "_row_id" : "2144536417"
         } ],
         "allowSelection" : true,
         "condition" : {
@@ -1228,7 +1228,7 @@
           "expression" : {
             "expression" : "customer_id"
           },
-          "_row_id" : "1180358907"
+          "_row_id" : "6132975"
         } ]
       },
       "ports" : {
@@ -1520,131 +1520,131 @@
           "expression" : {
             "expression" : "o.order_id"
           },
-          "_row_id" : "1589262195"
+          "_row_id" : "1835148111"
         }, {
           "expression" : {
             "expression" : "CAST(o.order_date AS DATE)"
           },
           "alias" : "order_date",
-          "_row_id" : "1597074712"
+          "_row_id" : "1359790069"
         }, {
           "expression" : {
             "expression" : "DATE_FORMAT(CAST(o.order_date AS DATE), 'yyyy-MM')"
           },
           "alias" : "order_month",
-          "_row_id" : "507140336"
+          "_row_id" : "2018170324"
         }, {
           "expression" : {
             "expression" : "o.country"
           },
-          "_row_id" : "2025656987"
+          "_row_id" : "1123994830"
         }, {
           "expression" : {
             "expression" : "o.channel"
           },
-          "_row_id" : "1904713017"
+          "_row_id" : "1172328931"
         }, {
           "expression" : {
             "expression" : "o.status"
           },
-          "_row_id" : "1359050062"
+          "_row_id" : "825338835"
         }, {
           "expression" : {
             "expression" : "o.currency"
           },
-          "_row_id" : "1211644341"
+          "_row_id" : "1526377426"
         }, {
           "expression" : {
             "expression" : "o.product_id"
           },
-          "_row_id" : "2050592742"
+          "_row_id" : "1635738778"
         }, {
           "expression" : {
             "expression" : "p.product_name"
           },
-          "_row_id" : "1092993009"
+          "_row_id" : "1084362919"
         }, {
           "expression" : {
             "expression" : "p.category"
           },
-          "_row_id" : "962764337"
+          "_row_id" : "649175431"
         }, {
           "expression" : {
             "expression" : "p.segment"
           },
           "alias" : "product_segment",
-          "_row_id" : "295597506"
+          "_row_id" : "94746005"
         }, {
           "expression" : {
             "expression" : "p.supplier_id"
           },
-          "_row_id" : "1407873748"
+          "_row_id" : "1097514804"
         }, {
           "expression" : {
             "expression" : "m.customer_id"
           },
-          "_row_id" : "33680205"
+          "_row_id" : "661045753"
         }, {
           "expression" : {
             "expression" : "c.customer_segment"
           },
-          "_row_id" : "559878010"
+          "_row_id" : "1336313407"
         }, {
           "expression" : {
             "expression" : "c.account_status"
           },
-          "_row_id" : "699491691"
+          "_row_id" : "63437746"
         }, {
           "expression" : {
             "expression" : "o.quantity"
           },
-          "_row_id" : "2112275081"
+          "_row_id" : "234807598"
         }, {
           "expression" : {
             "expression" : "o.unit_price"
           },
-          "_row_id" : "757718057"
+          "_row_id" : "1987825120"
         }, {
           "expression" : {
             "expression" : "p.cost"
           },
           "alias" : "unit_cost",
-          "_row_id" : "712576130"
+          "_row_id" : "1922740847"
         }, {
           "expression" : {
             "expression" : "o.discount_pct"
           },
           "alias" : "discount_pct_raw",
-          "_row_id" : "1379494166"
+          "_row_id" : "432755970"
         }, {
           "expression" : {
             "expression" : "COALESCE(o.discount_pct, 0.0)"
           },
           "alias" : "discount_pct",
-          "_row_id" : "382517138"
+          "_row_id" : "16199043"
         }, {
           "expression" : {
             "expression" : "o.source_row_count"
           },
-          "_row_id" : "2098510380"
+          "_row_id" : "1569037961"
         }, {
           "expression" : {
             "expression" : "p.product_id IS NOT NULL"
           },
           "alias" : "is_product_matched",
-          "_row_id" : "1162084154"
+          "_row_id" : "1023558654"
         }, {
           "expression" : {
             "expression" : "m.customer_id IS NOT NULL"
           },
           "alias" : "is_order_mapped",
-          "_row_id" : "696986734"
+          "_row_id" : "32525690"
         }, {
           "expression" : {
             "expression" : "c.customer_id IS NOT NULL"
           },
           "alias" : "is_customer_matched",
-          "_row_id" : "154624997"
+          "_row_id" : "1446443694"
         } ],
         "activeTab" : "conditions",
         "columnsSelector" : [ ],
